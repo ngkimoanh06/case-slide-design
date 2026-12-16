@@ -28,7 +28,7 @@
   {
    "layout": "grid",
    "section": "Tóm tắt",
-   "kicker": "",
+   "kicker": "Tóm tắt",
    "title": "Đặt lịch xe tải giúp tàu rời cảng ==sớm 9 giờ==",
    "grid": [
     {
@@ -96,7 +96,7 @@
   {
    "layout": "grid",
    "section": "Chẩn đoán",
-   "kicker": "",
+   "kicker": "Nút nghẽn",
    "title": "Nút nghẽn nằm ở bãi, vì xe tải ==dồn vào ba giờ buổi sáng==",
    "grid": [
     {
@@ -231,7 +231,7 @@
   {
    "layout": "grid",
    "section": "Giải pháp",
-   "kicker": "",
+   "kicker": "Phương án",
    "title": "Đặt lịch cổng ==thắng xây thêm bãi==, mỗi nhóm hàng một cách xếp",
    "grid": [
     {
@@ -319,7 +319,7 @@
   {
    "layout": "grid",
    "section": "Kết quả",
-   "kicker": "",
+   "kicker": "Tác động",
    "title": "Giờ nằm cảng giảm ==từ 31 xuống 22== trong sáu tháng",
    "grid": [
     {

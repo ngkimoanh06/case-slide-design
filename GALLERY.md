@@ -86,7 +86,7 @@ Kiểu `consulting` · [case-chien-luoc.json](skills/case-slide-design/examples/
 
 | | |
 |---|---|
-| ![Nên vào, bằng nhượng quyền ở Bangkok, với điều kiện 5 quán đầu có lãi](gallery/chien-luoc/02.jpg) | ![Bangkok là nơi vừa lớn vừa dễ vào nhất](gallery/chien-luoc/03.jpg) |
+| ![Nên vào Bangkok bằng nhượng quyền, nếu 5 quán đầu có lãi](gallery/chien-luoc/02.jpg) | ![Bangkok là nơi vừa lớn vừa dễ vào nhất](gallery/chien-luoc/03.jpg) |
 | ![Nhượng quyền cân bằng nhất giữa tốc độ, vốn và rủi ro](gallery/chien-luoc/04.jpg) | ![Mỗi chặng có một điều kiện để đi tiếp, xấu nhất mất 18 tỷ](gallery/chien-luoc/05.jpg) |
 
 

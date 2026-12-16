@@ -521,55 +521,28 @@ class Deck(CaseLayouts):
         self.glow()
         top = self.nav(d.get('section'))
         title, kick = d.get('title', ''), d.get('kicker', '')
-        if st in ('consulting', 'earth'):   # câu kết luận dài, căn trái, tối đa hai dòng
-            y = .2
-            if kick:
-                self.text(M, y, W - 2 * M, .26, kick.upper(), 11, 9, bold=True, color=self.readable(t['accent'], self.bgc))
-                y += .28
-            if st == 'earth': self.box(W - .95, -.85, 1.75, 1.75, mix(self.bgc, t['primary'], .16), shape=MSO_SHAPE.OVAL, name='decor')
-            self.text(M, y, W - 2 * M - (.9 if st == 'earth' else 0), .72, title, 21, 15, bold=True, font=t['head'], anchor='m', accent=self.readable(t['accent'], self.bgc) if st == 'earth' else self.em,
-                      color=None if self.dark else t['deep'], name='Title')
-            y += .84
-            if st == 'consulting':
-                self.line(M, y, W - M, y, self.em, 2)
-                y += .14
-        elif st == 'header':
-            self.box(0, top, W, .66, grad=(t['deep'], t['primary']), radius=0)
-            self.text(M, top + .04, W - 2 * M, .58, title, 20, 14, bold=True, font=t['head'], color='FFFFFF', anchor='m', name='Title')
-            y = top + .8
-            if kick:
-                self.text(M, top + .71, W - 2 * M, .3, kick, 14, 11, bold=True, color=self.em)
-                y = top + 1.06
-        elif st == 'editorial':
-            m = COMPOUND_RX.match(kick)
-            if kick:   # tiêu đề hai cỡ: từ đầu nhỏ, từ sau lớn và lệch phải, nối bằng đường mảnh tới câu kết luận
-                a, _, b = kick.partition(' ') if not m else (m.group(), '', kick[m.end():].strip())
-                if not b: a, b = '', a
-                if a: self.text(M, top + .08, 2.6, .32, a, 15, 12, bold=True, font=t['head'])
-                self.text(M + (.22 if a else 0), top + .34, 3.4, .5, b, 23, 14, bold=True, font=t['head'], color=self.em)
-                self.line(M + 3.6, top + .5, M + 4.2, top + .5, dots=True)
-                self.text(M + 4.35, top + .1, W - 2 * M - 4.35, .8, title, 18, 13, bold=True, font=t['head'], anchor='m', accent=self.em, name='Title')
-            else:
-                self.text(M, top + .1, W - 2 * M, .8, title, 22, 15, bold=True, font=t['head'], anchor='m', accent=self.em, name='Title')
-            y = top + 1.0
-        elif st == 'brand':   # nhãn màu nhấn bên trái + câu kết luận bên phải
-            o = 0
-            if kick:
-                o = 2.35
-                self.card(M, top + .22, 2.1, .56, kick, t['primary'], size=14, lo=10, bold=True, align='c', anchor='m', pad=.08, radius=.28)
-            self.text(M + o, top + .12, W - 2 * M - o, .78, title, 20, 14, bold=True, font=t['head'], anchor='m', accent=self.em, name='Title')
-            y = top + 1.05
-        elif st == 'neon':
-            up = title if t['head'] != 'Anton' else ''.join(p if p.startswith('==') else p.upper() for p in MARK.split(title))
-            self.text(M, top + .1, W - 2 * M, .8, up, 24, 15, bold=True, font=t['head'], anchor='m', accent=self.em, script=True, name='Title')
-            y = top + 1.0
-        else:
-            y = top + .14
-            if kick:
-                self.text(M, y, W - 2 * M, .28, kick.upper(), 12, 10, bold=True, color=self.em, align='c')
-                y += .28
-            self.text(M, y, W - 2 * M, .56, title, 20, 14, bold=True, font=t['head'], align='c', anchor='m', accent=self.em, name='Title')
-            y += .66
+        # đầu trang chung cho mọi kiểu: nhãn đề mục nền đặc, một dòng, sát mép trái + câu kết luận cùng hàng
+        if t['head'] == 'Anton': title = ''.join(p if p.startswith('==') else p.upper() for p in MARK.split(title))
+        if st == 'earth': self.box(W - .95, top - .85, 1.75, 1.75, mix(self.bgc, t['primary'], .16), shape=MSO_SHAPE.OVAL, name='decor')
+        hh, y0 = (.66, top) if st == 'header' else (.58, top + .17)
+        if st == 'header': self.box(0, y0, W, hh, grad=(t['deep'], t['primary']), radius=0)
+        x0 = M
+        if kick:
+            fill = t['accent'] if st == 'header' else t['primary']
+            kw = sum(cw(c, True, t['body']) for c in kick.upper()) * 14 / 72 * 1.04
+            x0 = min(M + kw + .5, 5.2)
+            tg = self.box(0, y0, x0, hh, fill, shape=MSO_SHAPE.PENTAGON, name='Kicker')
+            tg.adjustments[0] = .32
+            self.text(M, y0, x0 - M - .22, hh, kick.upper(), 14, 9, bold=True, color=self.on(fill), anchor='m')
+            x0 += .22
+        white = st == 'header'
+        self.text(x0, y0 - (0 if white else .08), W - x0 - (.75 if st == 'earth' else M), hh + (0 if white else .16), title, 20, 13, bold=True, font=t['head'], anchor='m', name='Title', script=st == 'neon',
+                  accent='FFFFFF' if white else self.readable(t['accent'], self.bgc) if st == 'earth' else self.em,
+                  color='FFFFFF' if white else t['deep'] if st in ('consulting', 'earth') and not self.dark else None)
+        y = y0 + hh + (.16 if white else .2)
+        if st == 'consulting':
+            self.line(M, y - .02, W - M, y - .02, self.em, 2)
+            y += .12
         lift = .36 if self.foot else 0
         bottom = 7.1 - lift
         if d.get('source'): self.text(M, 7.17 - lift, W - 2 * M - .8, .22, 'Nguồn: ' + d['source'], 9, 8, color=self.muted)

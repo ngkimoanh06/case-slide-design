@@ -25,7 +25,7 @@
   {
    "layout": "grid",
    "section": "Tổng quan",
-   "kicker": "",
+   "kicker": "Executive summary",
    "title": "Vọt không bán năng lượng, Vọt bán ==cú bật đầu tiên==",
    "grid": [
     {
@@ -120,7 +120,7 @@
   {
    "layout": "grid",
    "section": "Thị trường",
-   "kicker": "",
+   "kicker": "Market gap",
    "title": "Nhóm 18–24 uống nhiều nhất nhưng ==chưa có thương hiệu riêng==",
    "source": "Số liệu giả định để minh họa",
    "takeaway": "Khoảng trống: chai tăng lực trẻ, vui, uống ban ngày",
@@ -263,7 +263,7 @@
   {
    "layout": "grid",
    "section": "Khách hàng",
-   "kicker": "",
+   "kicker": "Target audience",
    "title": "Người hay hẹn “lát nữa”: ==nhiều ý định, ít lần bắt đầu==",
    "source": "Khảo sát giả định, n = 200",
    "grid": [
@@ -352,7 +352,7 @@
   {
    "layout": "grid",
    "section": "Ý tưởng",
-   "kicker": "",
+   "kicker": "Core insight",
    "title": "Thiếu đà chứ ==không thiếu sức==",
    "grid": [
     {
@@ -418,7 +418,7 @@
   {
    "layout": "grid",
    "section": "Triển khai",
-   "kicker": "",
+   "kicker": "Key hooks",
    "title": "Phim khơi đúng tật, ==nắp chai cho làm ngay==",
    "grid": [
     {
@@ -491,7 +491,7 @@
   {
    "layout": "grid",
    "section": "Hiệu quả",
-   "kicker": "",
+   "kicker": "KPI & budget",
    "title": "Chi 9 tỷ để có ==600.000 người mua lại==",
    "source": "Số liệu giả định để minh họa",
    "grid": [

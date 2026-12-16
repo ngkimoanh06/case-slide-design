@@ -93,7 +93,7 @@
   {
    "layout": "grid",
    "section": "Nguyên nhân",
-   "kicker": "Root cause",
+   "kicker": "Nguyên nhân gốc",
    "title": "Lương không đứng đầu, ==tổ trưởng mới là lý do số một==",
    "grid": [
     {
@@ -192,7 +192,7 @@
   {
    "layout": "grid",
    "section": "Giải pháp",
-   "kicker": "New deal",
+   "kicker": "Thay đổi",
    "title": "Người mới cần ==một người để hỏi== hơn một cuốn sổ tay",
    "grid": [
     {
@@ -271,7 +271,7 @@
   {
    "layout": "grid",
    "section": "Thực hiện",
-   "kicker": "Action plan",
+   "kicker": "Kế hoạch",
    "title": "Bỏ 3,6 tỷ để ==giữ lại 5,3 tỷ mỗi năm==",
    "grid": [
     {

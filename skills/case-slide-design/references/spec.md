@@ -32,7 +32,7 @@ Chữ: `**đậm**`, `==nhấn màu==`, `\n` xuống dòng, `~` giữa hai chữ
 
 `section`, `kicker` (nhãn ngắn), `title` (câu kết luận), `takeaway` (dải kết luận dưới đáy), `source` (nguồn), `notes` (lời nói), `dark: true` (nền tối), `group_title` (câu kết luận chung khi bị gộp), `group_kicker`, `keep: true` (không gộp, không bỏ).
 
-Riêng kiểu `editorial`, `kicker` hiện thành tiêu đề hai cỡ: từ đầu nhỏ, phần sau lớn. Nên viết 2–3 từ, ví dụ "Executive summary". Kiểu `neon` không hiện `kicker`.
+`kicker` là nhãn đề mục nền đặc ở đầu trang, một dòng, cùng định dạng trên mọi slide và mọi kiểu; `title` nằm cùng hàng bên phải. Viết 1–3 từ: "Executive summary", "Market gap", "Core insight". Slide nội dung nào cũng nên có, và cả deck dùng một ngôn ngữ cho các nhãn này.
 
 ## Slide ghép nhiều khối: `grid` (dùng nhiều nhất)
 
