@@ -1,0 +1,7 @@
+{
+  "name": "case-slide-design",
+  "owner": { "name": "ngkimoanh06" },
+  "plugins": [
+    { "name": "case-slide-design", "source": "./", "description": "Dựng slide giải case (.pptx) từ nội dung có sẵn." }
+  ]
+}
