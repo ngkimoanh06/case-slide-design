@@ -12,9 +12,9 @@ description: Dựng slide giải case (.pptx sửa được trong PowerPoint) t�
 ## Quy trình
 
 1. **Đọc nội dung và brief.** Cần biết: loại case, thương hiệu, nộp file hay thuyết trình, **giới hạn số slide**. Chỉ hỏi khi thiếu thứ làm thay đổi cách dựng, và hỏi gộp một lần. Không ai trả lời thì tự chọn rồi ghi lại đã chọn gì.
-2. **Nhận loại case** rồi mở [references/case-types.md](references/case-types.md) lấy mạch bài và bố cục hợp loại đó. Đừng ép case ESG hay logistics vào khung marketing. Chọn kiểu theo bảng dưới. Màu `brand` lấy từ logo hoặc bộ nhận diện của thương hiệu trong đề.
+2. **Nhận loại case** rồi mở [references/case-types.md](references/case-types.md) lấy mạch bài và bố cục hợp loại đó. Đừng ép case ESG hay logistics vào khung marketing. Chọn kiểu theo bảng dưới. **Font:** người dùng nói font nào thì dùng font đó (`"fonts"`), không nói thì để Montserrat; không trộn quá hai họ font. Màu `brand` lấy từ logo hoặc bộ nhận diện của thương hiệu trong đề.
 3. **Lập dàn slide**, mỗi slide một dòng: `section | câu kết luận | các khối`. Cách gộp hay giãn xem mục "Giới hạn slide" bên dưới. Trong một deck, không dùng quá hai lần liên tiếp cùng một bố cục. Đọc riêng cột kết luận phải thấy được mạch lập luận. Chọn layout theo [references/design-rules.md](references/design-rules.md).
-4. **Viết `deck.json`** theo [references/spec.md](references/spec.md). Mẫu chạy được: `examples/case-logistics.json`, `examples/case-esg.json` (viết mỗi slide một ý, gộp được bằng `--limit`), `examples/demo.json` (marketing, đã ghép sẵn 10 slide), `layouts-basic.json` và `layouts-extra.json` (từng layout).
+4. **Viết `deck.json`** theo [references/spec.md](references/spec.md). Mở mẫu cùng loại case trong `examples/` trước khi viết: `case-marketing-genz`, `demo` (marketing), `case-logistics-cang`, `case-esg-nong-nghiep`, `case-chien-luoc`, `case-tai-chinh`, `case-san-pham-so`, `case-nhan-su` (đã ghép khối); `case-logistics`, `case-esg` (mỗi slide một ý, gộp bằng `--limit`); `layouts-basic.json` và `layouts-extra.json` (từng layout).
 5. **Dựng và soát:**
    ```
    python <skill>/scripts/build_deck.py deck.json deck.pptx
@@ -46,7 +46,7 @@ Engine gộp các slide liền nhau, cùng `section`, khi đủ chỗ. Slide nà
 
 ## Chọn kiểu
 
-Ảnh so sánh: `examples/styles.jpg` (từ trên xuống: tabs, editorial, neon, brand, header) và `examples/cases.jpg` (consulting, earth).
+Ảnh so sánh: `examples/styles.jpg` (theo hàng: neon, editorial; brand, consulting; earth, header; tabs).
 
 | style | Trông thế nào | Hợp với |
 |---|---|---|

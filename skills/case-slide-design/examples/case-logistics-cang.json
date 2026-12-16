@@ -1,0 +1,414 @@
+{
+ "title": "Cảng Sao Biển: giải tỏa ùn tắc (ví dụ minh họa)",
+ "author": "Team Ví Dụ",
+ "style": "neon",
+ "brand": "7A5CFF",
+ "accent": "FFC247",
+ "palette": [
+  "7A5CFF",
+  "D6409F",
+  "0E8F9C",
+  "FFC247"
+ ],
+ "sections": [
+  "Tóm tắt",
+  "Chẩn đoán",
+  "Giải pháp",
+  "Kết quả"
+ ],
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Case chuỗi cung ứng",
+   "title": "Cảng Sao Biển: ==tàu chờ ít hơn==",
+   "subtitle": "Doanh nghiệp và mọi số liệu trong bộ này là giả định, chỉ để minh họa bố cục.",
+   "team": "Team Ví Dụ",
+   "image": "img/ship.png"
+  },
+  {
+   "layout": "grid",
+   "section": "Tóm tắt",
+   "kicker": "",
+   "title": "Đặt lịch xe tải giúp tàu rời cảng ==sớm 9 giờ==",
+   "grid": [
+    {
+     "h": 2,
+     "cols": [
+      {
+       "w": 1,
+       "heading": "Ba con số cần nhớ",
+       "layout": "stats",
+       "stats": [
+        {
+         "value": "31 → 22 giờ",
+         "label": "thời gian tàu nằm cảng",
+         "hot": true
+        },
+        {
+         "value": "94%",
+         "label": "xe tải đúng khung giờ",
+         "note": "hiện tại 58%"
+        },
+        {
+         "value": "−1,9 tỷ",
+         "label": "chi phí lưu bãi mỗi tháng"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "h": 2.6,
+     "cols": [
+      {
+       "w": 7,
+       "heading": "Lập luận",
+       "layout": "rows",
+       "rows": [
+        {
+         "label": "Vấn đề",
+         "text": "61% xe tải dồn vào 8–11h nên cẩu bãi thành nút cổ chai, container nằm bãi 52 giờ."
+        },
+        {
+         "label": "Giải pháp",
+         "text": "Đặt lịch cổng theo giờ, xếp bãi theo giờ lấy hàng, khai giấy tờ trước khi tàu cập."
+        },
+        {
+         "label": "Tác động",
+         "text": "Tàu nằm cảng từ 31 xuống 22 giờ, giảm 1,9 tỷ chi phí lưu bãi mỗi tháng."
+        }
+       ]
+      },
+      {
+       "w": 5,
+       "heading": "Cần duyệt hôm nay",
+       "text": [
+        "Ngân sách **11 tỷ** cho phần mềm và camera",
+        "Tuyến thử tại **cổng số 2** trong 8 tuần",
+        "Giảm phí 10% cho xe đúng khung giờ"
+       ],
+       "hot": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Chẩn đoán",
+   "kicker": "",
+   "title": "Nút nghẽn nằm ở bãi, vì xe tải ==dồn vào ba giờ buổi sáng==",
+   "grid": [
+    {
+     "h": 3,
+     "cols": [
+      {
+       "layout": "journey",
+       "stages": [
+        "Tàu cập",
+        "Dỡ hàng",
+        "Xếp bãi",
+        "Chờ xe lấy",
+        "Ra cổng"
+       ],
+       "rows": [
+        {
+         "label": "Thời gian",
+         "cells": [
+          "2 giờ",
+          "11 giờ",
+          "4 giờ",
+          "52 giờ",
+          "1,5 giờ"
+         ]
+        },
+        {
+         "label": "Việc diễn ra",
+         "cells": [
+          "Kiểm tra giấy tờ",
+          "3 cẩu bờ",
+          "6 cẩu bãi",
+          "Chủ hàng tự gọi xe",
+          "Kiểm tra tay"
+         ]
+        },
+        {
+         "label": "Đòn bẩy",
+         "hot": true,
+         "cells": [
+          "Khai trước",
+          "Giữ nguyên",
+          "Xếp theo giờ lấy",
+          "Đặt lịch cổng",
+          "Nhận diện biển số"
+         ]
+        }
+       ],
+       "mood": [
+        4,
+        3,
+        2,
+        1,
+        2
+       ],
+       "mood_label": "Độ thông suốt",
+       "mood_notes": [
+        "Ổn",
+        "Tạm",
+        "Chậm",
+        "Nghẽn",
+        "Xếp hàng"
+       ],
+       "heading": "Đường đi của một container",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "h": 2.4,
+     "cols": [
+      {
+       "w": 5,
+       "heading": "Xe vào cổng theo khung giờ",
+       "layout": "chart",
+       "chart": {
+        "type": "column",
+        "categories": [
+         "5–8h",
+         "8–11h",
+         "11–14h",
+         "14–17h",
+         "17–20h",
+         "20–23h"
+        ],
+        "series": [
+         {
+          "name": "Xe",
+          "values": [
+           70,
+           610,
+           110,
+           130,
+           50,
+           30
+          ]
+         }
+        ],
+        "highlight": 1
+       }
+      },
+      {
+       "w": 7,
+       "heading": "Vì sao dồn giờ",
+       "layout": "tree",
+       "root": "Xe dồn 8–11h",
+       "branches": [
+        {
+         "name": "Thiếu thông tin",
+         "hot": true,
+         "children": [
+          {
+           "name": "Chủ hàng không biết giờ hàng sẵn",
+           "hot": true
+          },
+          "Không thấy độ dài hàng chờ"
+         ]
+        },
+        {
+         "name": "Không có động lực",
+         "children": [
+          "Phí như nhau mọi giờ",
+          "Tài xế lương theo chuyến"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": "Số liệu giả định để minh họa"
+  },
+  {
+   "layout": "grid",
+   "section": "Giải pháp",
+   "kicker": "",
+   "title": "Đặt lịch cổng ==thắng xây thêm bãi==, mỗi nhóm hàng một cách xếp",
+   "grid": [
+    {
+     "h": 1,
+     "cols": [
+      {
+       "layout": "score",
+       "criteria": [
+        {
+         "name": "Giảm giờ chờ",
+         "weight": 4
+        },
+        {
+         "name": "Nhanh triển khai",
+         "weight": 3
+        },
+        {
+         "name": "Vốn thấp",
+         "weight": 3
+        }
+       ],
+       "options": [
+        {
+         "name": "Xây thêm bãi",
+         "scores": [
+          3,
+          0,
+          0
+         ]
+        },
+        {
+         "name": "Đặt lịch cổng",
+         "scores": [
+          3,
+          4,
+          3
+         ]
+        },
+        {
+         "name": "Thêm 2 cẩu bãi",
+         "scores": [
+          2,
+          2,
+          1
+         ]
+        }
+       ],
+       "points": null,
+       "heading": "Chấm điểm ba phương án",
+       "w": 6
+      },
+      {
+       "layout": "matrix",
+       "axes": {
+        "x": "Độ chắc chắn của giờ lấy",
+        "y": "Số container mỗi lô"
+       },
+       "quads": [
+        {
+         "title": "Lô lớn, chưa rõ giờ",
+         "text": "Xếp khối riêng, gọi trước 24 giờ"
+        },
+        {
+         "title": "Lô lớn, rõ giờ",
+         "text": "Xếp sát cổng, làn ưu tiên, giảm phí 10%",
+         "hot": true
+        },
+        {
+         "title": "Lô nhỏ, chưa rõ giờ",
+         "text": "Bãi sau, thu phí lưu từ ngày thứ 3"
+        },
+        {
+         "title": "Lô nhỏ, rõ giờ",
+         "text": "Ghép theo khung 2 giờ"
+        }
+       ],
+       "heading": "Cách xếp bãi theo nhóm hàng",
+       "w": 6
+      }
+     ]
+    }
+   ],
+   "takeaway": "Xây bãi mất 3 năm và 240 tỷ; đặt lịch chạy thử được sau 8 tuần với 11 tỷ"
+  },
+  {
+   "layout": "grid",
+   "section": "Kết quả",
+   "kicker": "",
+   "title": "Giờ nằm cảng giảm ==từ 31 xuống 22== trong sáu tháng",
+   "grid": [
+    {
+     "h": 2.8,
+     "cols": [
+      {
+       "layout": "waterfall",
+       "steps": [
+        {
+         "name": "Hiện tại",
+         "value": 31,
+         "total": true
+        },
+        {
+         "name": "Đặt lịch cổng",
+         "value": -5
+        },
+        {
+         "name": "Xếp bãi theo giờ",
+         "value": -3
+        },
+        {
+         "name": "Khai trước",
+         "value": -1
+        },
+        {
+         "name": "Sau 6 tháng",
+         "value": null,
+         "total": true
+        }
+       ],
+       "lower_is_better": true,
+       "points": null,
+       "heading": "Mức giảm theo từng việc (giờ)",
+       "w": 7.5
+      },
+      {
+       "w": 4.5,
+       "heading": "Đọc biểu đồ",
+       "text": [
+        "Hơn nửa mức giảm đến từ **đặt lịch cổng**",
+        "Mỗi giờ tàu chờ tốn khoảng **14 triệu**",
+        "Khai trước chỉ bớt 1 giờ nhưng gần như không tốn tiền"
+       ]
+      }
+     ]
+    },
+    {
+     "h": 2,
+     "cols": [
+      {
+       "w": 1,
+       "heading": "Lộ trình",
+       "layout": "timeline",
+       "events": [
+        {
+         "time": "Tuần 1–4",
+         "title": "Dựng hệ thống",
+         "text": "Cổng đặt lịch, camera biển số"
+        },
+        {
+         "time": "Tuần 5–12",
+         "title": "Thử cổng số 2",
+         "text": "Mời 40 hãng xe lớn nhất",
+         "hot": true
+        },
+        {
+         "time": "Tháng 4",
+         "title": "Cổng quyết định",
+         "text": "Đúng giờ trên 80% thì mở tiếp"
+        },
+        {
+         "time": "Tháng 5–6",
+         "title": "Mở cả 4 cổng",
+         "text": "Áp phí theo khung giờ"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": "Số liệu giả định để minh họa"
+  },
+  {
+   "layout": "closing",
+   "title": "Không thêm bãi, ==thêm lịch==",
+   "subtitle": "Bước tiếp theo: chạy thử cổng số 2 trong 8 tuần.",
+   "team": "Team Ví Dụ",
+   "image": "img/ship.png"
+  }
+ ]
+}

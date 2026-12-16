@@ -1,0 +1,457 @@
+{
+ "title": "Phở Nhà có nên vào Thái Lan? (ví dụ minh họa)",
+ "author": "Team Ví Dụ",
+ "style": "consulting",
+ "brand": "0B5D66",
+ "accent": "D9822B",
+ "sections": [
+  "Trả lời",
+  "Thị trường",
+  "Phương án",
+  "Kế hoạch"
+ ],
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Case chiến lược",
+   "title": "Phở Nhà có nên ==vào Thái Lan?==",
+   "subtitle": "Doanh nghiệp và mọi số liệu trong bộ này là giả định, chỉ để minh họa bố cục.",
+   "team": "Team Ví Dụ",
+   "image": "img/bars.png"
+  },
+  {
+   "layout": "grid",
+   "section": "Trả lời",
+   "kicker": "Câu trả lời trước",
+   "title": "Nên vào, bằng ==nhượng quyền ở Bangkok==, với điều kiện 5 quán đầu có lãi",
+   "takeaway": "Cần duyệt 18 tỷ cho 5 quán thử, dừng nếu sau 9 tháng biên lợi nhuận quán dưới 12%",
+   "grid": [
+    {
+     "h": 1,
+     "cols": [
+      {
+       "w": 7,
+       "heading": "Vì sao nên",
+       "layout": "numbered",
+       "items": [
+        {
+         "title": "Cầu có thật",
+         "text": "Món Việt ở Bangkok tăng 17% mỗi năm, gấp đôi món Nhật."
+        },
+        {
+         "title": "Chưa có chuỗi dẫn đầu",
+         "text": "Chuỗi lớn nhất mới có 14 quán."
+        },
+        {
+         "title": "Công thức dễ nhân",
+         "text": "Nước dùng cô đặc nấu tại Việt Nam, giữ vị ổn định."
+        }
+       ]
+      },
+      {
+       "w": 5,
+       "stack": [
+        {
+         "w": 1,
+         "heading": "Con số chính",
+         "layout": "stats",
+         "stats": [
+          {
+           "value": "60",
+           "label": "quán sau 5 năm"
+          },
+          {
+           "value": "26 tháng",
+           "label": "hoàn vốn",
+           "hot": true
+          }
+         ]
+        },
+        {
+         "w": 1,
+         "heading": "Điều có thể làm hỏng",
+         "text": [
+          "Đối tác nhượng quyền cắt chất lượng",
+          "Tiền thuê mặt bằng tăng trên 15%",
+          "Vị phở không hợp khẩu vị địa phương"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Thị trường",
+   "kicker": "Sức hút",
+   "title": "Bangkok là nơi ==vừa lớn vừa dễ vào nhất==",
+   "source": "Số liệu giả định để minh họa",
+   "grid": [
+    {
+     "h": 1.1,
+     "cols": [
+      {
+       "w": 1,
+       "heading": "Chi ăn ngoài (tỷ USD)",
+       "layout": "chart",
+       "chart": {
+        "type": "bar",
+        "categories": [
+         "Bangkok",
+         "Manila",
+         "Kuala Lumpur",
+         "Jakarta"
+        ],
+        "series": [
+         {
+          "name": "Tỷ USD",
+          "values": [
+           9.8,
+           6.1,
+           5.4,
+           7.9
+          ]
+         }
+        ],
+        "highlight": 0,
+        "format": "0.0"
+       }
+      },
+      {
+       "w": 1,
+       "heading": "Tăng trưởng món Việt",
+       "layout": "chart",
+       "chart": {
+        "type": "line",
+        "categories": [
+         "2021",
+         "2022",
+         "2023",
+         "2024",
+         "2025"
+        ],
+        "series": [
+         {
+          "name": "Món Việt",
+          "values": [
+           100,
+           115,
+           136,
+           160,
+           187
+          ]
+         },
+         {
+          "name": "Món Nhật",
+          "values": [
+           100,
+           108,
+           117,
+           126,
+           137
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "w": 1,
+       "heading": "Thị phần chuỗi món Việt",
+       "layout": "chart",
+       "chart": {
+        "type": "doughnut",
+        "categories": [
+         "Chuỗi lớn nhất",
+         "Ba chuỗi kế",
+         "Quán lẻ"
+        ],
+        "series": [
+         {
+          "name": "%",
+          "values": [
+           9,
+           14,
+           77
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": 1,
+     "cols": [
+      {
+       "w": 8,
+       "heading": "Chấm điểm bốn thành phố",
+       "layout": "table",
+       "headers": [
+        "Thành phố",
+        "Quy mô",
+        "Cạnh tranh",
+        "Pháp lý",
+        "Kết luận"
+       ],
+       "rows": [
+        [
+         "Bangkok",
+         "Lớn",
+         "Phân mảnh",
+         "Rõ ràng",
+         "**Vào trước**"
+        ],
+        [
+         "Jakarta",
+         "Lớn",
+         "Trung bình",
+         "Cần chứng nhận Halal",
+         "Năm 3"
+        ],
+        [
+         "Manila",
+         "Vừa",
+         "Gay gắt",
+         "Giới hạn vốn ngoại",
+         "Chờ"
+        ]
+       ],
+       "highlight_col": 4
+      },
+      {
+       "w": 4,
+       "heading": "Nghĩa là",
+       "text": [
+        "77% thị trường còn là quán lẻ",
+        "Ai chuẩn hóa trước sẽ dẫn đầu"
+       ],
+       "hot": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Phương án",
+   "kicker": "Vì sao nhượng quyền",
+   "title": "Nhượng quyền ==cân bằng nhất== giữa tốc độ, vốn và rủi ro",
+   "grid": [
+    {
+     "h": 2.6,
+     "cols": [
+      {
+       "layout": "tree",
+       "root": "Có nên vào Thái Lan?",
+       "branches": [
+        {
+         "name": "Thị trường có đủ lớn?",
+         "children": [
+          "9,8 tỷ USD ăn ngoài mỗi năm",
+          "Món Việt tăng 17% mỗi năm"
+         ]
+        },
+        {
+         "name": "Mình có thắng được?",
+         "hot": true,
+         "children": [
+          {
+           "name": "Nước dùng cô đặc giữ vị ổn định",
+           "hot": true
+          },
+          "Giá 115 baht, thấp hơn ramen 35%"
+         ]
+        },
+        {
+         "name": "Có đáng tiền không?",
+         "children": [
+          "Hoàn vốn 26 tháng",
+          "Biên lợi nhuận quán 16%"
+         ]
+        }
+       ],
+       "heading": "Ba câu hỏi phải cùng trả lời “có”",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "h": 2.8,
+     "cols": [
+      {
+       "layout": "score",
+       "criteria": [
+        {
+         "name": "Tốc độ",
+         "weight": 3
+        },
+        {
+         "name": "Vốn thấp",
+         "weight": 3
+        },
+        {
+         "name": "Kiểm soát chất lượng",
+         "weight": 2
+        },
+        {
+         "name": "Lợi nhuận dài hạn",
+         "weight": 2
+        }
+       ],
+       "options": [
+        {
+         "name": "Tự mở",
+         "scores": [
+          1,
+          0,
+          4,
+          4
+         ]
+        },
+        {
+         "name": "Nhượng quyền",
+         "scores": [
+          4,
+          4,
+          2,
+          2
+         ]
+        },
+        {
+         "name": "Liên doanh",
+         "scores": [
+          2,
+          2,
+          3,
+          3
+         ]
+        }
+       ],
+       "points": null,
+       "heading": "Chấm điểm ba cách vào",
+       "w": 7.5
+      },
+      {
+       "w": 4.5,
+       "heading": "Đánh đổi",
+       "text": [
+        "**Tự mở** lãi nhất nhưng cần 95 tỷ",
+        "**Nhượng quyền** cần 18 tỷ, phải giám sát chặt",
+        "**Liên doanh** để dành cho năm 3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Kế hoạch",
+   "kicker": "Lộ trình và kịch bản",
+   "title": "Mỗi chặng có ==một điều kiện để đi tiếp==, xấu nhất mất 18 tỷ",
+   "grid": [
+    {
+     "h": 2.2,
+     "cols": [
+      {
+       "layout": "timeline",
+       "events": [
+        {
+         "time": "Tháng 1–4",
+         "title": "Chọn đối tác",
+         "text": "Hai ứng viên, thử vị với 300 khách"
+        },
+        {
+         "time": "Tháng 5–13",
+         "title": "5 quán thử",
+         "text": "Bangkok, gần ga tàu điện",
+         "hot": true
+        },
+        {
+         "time": "Tháng 14",
+         "title": "Cổng quyết định",
+         "text": "Biên quán trên 12% thì đi tiếp"
+        },
+        {
+         "time": "Năm 2–3",
+         "title": "25 quán",
+         "text": "Thêm Chiang Mai, Pattaya"
+        },
+        {
+         "time": "Năm 4–5",
+         "title": "60 quán",
+         "text": "Mở bếp trung tâm tại Thái"
+        }
+       ],
+       "heading": "Lộ trình 5 năm",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "h": 2.6,
+     "cols": [
+      {
+       "layout": "table",
+       "headers": [
+        "Chỉ tiêu năm 5",
+        "Xấu",
+        "Cơ sở",
+        "Tốt"
+       ],
+       "highlight_col": 2,
+       "rows": [
+        [
+         "Số quán",
+         "Dừng ở 5",
+         "**60**",
+         "85"
+        ],
+        [
+         "Doanh thu",
+         "—",
+         "**410 tỷ**",
+         "620 tỷ"
+        ],
+        [
+         "Biên lợi nhuận quán",
+         "dưới 12%",
+         "**16%**",
+         "19%"
+        ],
+        [
+         "Hoàn vốn",
+         "Không",
+         "**26 tháng**",
+         "19 tháng"
+        ]
+       ],
+       "heading": "Ba kịch bản năm thứ 5",
+       "w": 8
+      },
+      {
+       "w": 4,
+       "heading": "Điểm dừng",
+       "text": [
+        "Biên quán dưới **12%** sau 9 tháng",
+        "Không tìm được đối tác thứ hai",
+        "Tiền thuê tăng trên **15%**"
+       ],
+       "hot": true
+      }
+     ]
+    }
+   ],
+   "source": "Số liệu giả định để minh họa"
+  },
+  {
+   "layout": "closing",
+   "title": "Vào Bangkok, ==5 quán trước==",
+   "subtitle": "Quyết định cần có: duyệt 18 tỷ và bắt đầu chọn đối tác.",
+   "team": "Team Ví Dụ",
+   "image": "img/bars.png"
+  }
+ ]
+}

@@ -117,7 +117,7 @@ class CaseLayouts:
         pos, vg = {}, .1 if reg else .18
         nodes = [[q if isinstance(q, dict) else {'name': q} for q in k['nodes']] for k in ts]
         most = max(map(len, nodes))
-        nh = min((h - hd - .12 - vg * (most - 1)) / most, .72 if reg else 1.25)
+        nh = min((h - hd - .12 - vg * (most - 1)) / most, .95 if reg else 1.25)
         sz = self.same([q['name'] for k in nodes for q in k], c - .2, nh * (.5 if any(q.get('note') for k in nodes for q in k) else .85), 14, 10, True)
         ns = self.same([q.get('note') for k in nodes for q in k], c - .2, nh * .42, 11, 9)
         for i, (k, ns_) in enumerate(zip(ts, nodes)):
@@ -162,7 +162,9 @@ class CaseLayouts:
             for lst, q in zip((base, up, down, tot), (b, u, dn, tt)): lst.append(q)
         cd = CategoryChartData()
         cd.categories = [s['name'] for s in st]
-        for nm, v in (('Nền', base), ('Tăng', up), ('Giảm', down), ('Tổng', tot)): cd.add_series(nm, v)
+        peak = max(a + b + c + e for a, b, c, e in zip(base, up, down, tot))
+        small = [0 < max(b, c, e) < peak * .1 for b, c, e in zip(up, down, tot)]   # cột mỏng: ghi số phía trên thay vì đè lên cột
+        for nm, v in (('Nền', base), ('Tăng', up), ('Giảm', down), ('Tổng', tot), ('Nhãn', [peak * .1 if q else 0 for q in small])): cd.add_series(nm, v)
         ch = self.s.shapes.add_chart(XL_CHART_TYPE.COLUMN_STACKED, Inches(x), Inches(y), Inches(w), Inches(h), cd).chart
         ch.has_legend = ch.has_title = False
         fs = 12 if not self.region else 10
@@ -175,6 +177,7 @@ class CaseLayouts:
         p = ch.plots[0]
         p.gap_width, p.overlap = 40, 100
         low = d.get('lower_is_better')
+        p.series[4].format.fill.background()
         cols = [None, BAD if low else GOOD, GOOD if low else BAD, self.t['deep'] if not self.dark else self.t['primary']]
         fmt = d.get('format', '{:,.0f}')
         for i, (sr, col) in enumerate(zip(p.series, cols)):
@@ -185,18 +188,19 @@ class CaseLayouts:
             sr.format.fill.fore_color.rgb = self.rgbc(col)
             for k, v in enumerate((None, up, down, tot)[i]):
                 if not v: continue
-                tf = sr.points[k].data_label.text_frame
+                lab = (p.series[4] if small[k] else sr).points[k].data_label
+                tf = lab.text_frame
                 tf.text = ('+' if i == 1 else '−' if i == 2 else '') + fmt.format(v).translate(str.maketrans(',.', '.,'))
                 r = tf.paragraphs[0].runs[0].font
                 r.size, r.bold, r.name = Pt(fs), True, self.t['body']
-                r.color.rgb = self.rgbc(self.on(col))
-                sr.points[k].data_label.position = XL_LABEL_POSITION.CENTER
+                r.color.rgb = self.rgbc(self.ink if small[k] else self.on(col))
+                lab.position = XL_LABEL_POSITION.INSIDE_BASE if small[k] else XL_LABEL_POSITION.CENTER
 
     def l_journey(self, d):
         """Hành trình khách hàng hoặc quy trình as-is. stages: [".."], rows: [{label, cells}], mood: [1..5], mood_label, mood_notes: [..]"""
         x, y, w, h = self.frame(d, d.get('dark'))
         t, reg, st, mood = self.t, self.region, d['stages'], d.get('mood')
-        mh = min(1.35, h * .3) if mood else 0
+        mh = min(1.35, max(.78, h * .3)) if mood else 0
         keep = self.region
         n, lw, g = len(st), max(1.0, 1.85 * self.kh), .1 if not reg else .06
         self.region = (x, y, w, h - mh)
@@ -365,26 +369,106 @@ class CaseLayouts:
             self.text(px, py, nw, r, str(i + 1), fixed=ns, bold=True, font=t['head'], color=self.em, anchor='m', align='c')
             self.stack(px + nw, py, c - nw, r, [dict(txt=q['title'], size=float(ts), bold=True, color=self.ink), dict(txt=q.get('text'), size=sz, color=self.ink, accent=self.em)], pad=.1)
 
+    # ------------------------------------------------------------ marketing: có hình, có giọng khách hàng
+    def _burst(self, x, y, r, color, points=True):
+        """Mảng màu sau lưng nhân vật: hình nổ tia hoặc hình tròn."""
+        self.box(x - r, y - r, 2 * r, 2 * r, color, shape=MSO_SHAPE.STAR_16_POINT if points else MSO_SHAPE.OVAL, name='decor')
+
     def l_hero(self, d):
-        """Ảnh người hoặc sản phẩm ở giữa, ý hai bên. image/image_label, left: [{title, text}], right: [{title, text}], name"""
+        """Nhân vật ở giữa, ý hai bên. image (PNG tách nền thì thêm cutout: true), left, right: [{title, text}], name, quotes: [..]"""
         x, y, w, h = self.frame(d, d.get('dark'))
-        t, g = self.t, .15 if self.region else .3
-        iw = w * .3
+        t, reg = self.t, self.region
+        g = .12 if reg else .25
+        iw = w * .34
         sw = (w - iw) / 2 - g
-        rd = min(iw * 1.12, h * .94)
-        self.box(x + w / 2 - rd / 2, y + (h - rd) / 2, rd, rd, self.mix(self.bgc, t['primary'], .3), shape=MSO_SHAPE.OVAL, name='decor')
-        nh = (.5 if not self.region else .32) if d.get('name') else 0
-        self.picture(x + w / 2 - iw / 2, y, iw, h - nh * .6, d.get('image'), d.get('image_label', 'người hoặc sản phẩm, tách nền'))
-        if nh: self.card(x + w / 2 - iw * .55, y + h - nh, iw * 1.1, nh, d['name'], t['primary'], size=17, lo=10, bold=True, align='c', anchor='m', radius=.06)
-        self._points(d['left'], x, y, sw, h)
-        self._points(d['right'], x + w - sw, y, sw, h)
+        cx = x + w / 2
+        nh = (.5 if not reg else .34) if d.get('name') else 0
+        self._burst(cx, y + h * .5, min(iw * .58, h * .49), t['accent'] if t['style'] in ('neon', 'brand') else self.mix(self.bgc, t['primary'], .3), t['style'] in ('neon', 'brand'))
+        self.picture(cx - iw / 2, y, iw, h - nh * .5, d.get('image'), d.get('image_label', 'người hoặc sản phẩm, tách nền'), cutout=d.get('cutout'))
+        if nh: self.card(cx - iw * .48, y + h - nh, iw * .96, nh, d['name'], t['primary'], size=17, lo=10, bold=True, align='c', anchor='m', radius=nh / 2)
+        qs = d.get('quotes') or []
+        qh = (len(qs) * (.36 if reg else .5)) if qs else 0
+        self._points(d['left'], x, y, sw, h - qh - (g if qs else 0))
+        self._points(d['right'], x + w - sw, y, sw, h - qh - (g if qs else 0))
+        for k, q in enumerate(qs):
+            left = k % 2 == 0
+            self._bubble(x if left else x + w - sw, y + h - qh + (k // 2) * (.4 if reg else .56) * 1.1, sw, .4 if reg else .56, q, k, left)
+
+    def _bubble(self, x, y, w, h, txt, k, left=True):
+        t = self.t
+        f = [t['accent'], t['primary'], 'FFFFFF' if self.dark else t['deep']][k % 3]
+        sp = self.card(x, y, w, h, f'“{txt}”', f, size=14, lo=9, bold=True, align='c', anchor='m', pad=.12, shape=MSO_SHAPE.ROUNDED_RECTANGULAR_CALLOUT)
+        sp.adjustments[0], sp.adjustments[1], sp.adjustments[2] = (.38 if left else -.38), .72, .3
+
+    def l_bubbles(self, d):
+        """Câu nói của khách hàng. quotes: ["..."], xếp so le"""
+        x, y, w, h = self.frame(d, d.get('dark'))
+        qs = d['quotes']
+        g = .2 if self.region else .35
+        r = (h - g * len(qs)) / len(qs)
+        for k, q in enumerate(qs): self._bubble(x + (k % 2) * w * .08, y + k * (r + g), w * .92, r, q, k, k % 2 == 0)
+
+    def l_ladder(self, d):
+        """Bậc thang insight. rows: [{label, text}], insight, image (tách nền: cutout). Nhân vật đứng bên phải, đè lên mép khối."""
+        x, y, w, h = self.frame(d, d.get('dark'))
+        t, reg, rs = self.t, self.region, d['rows']
+        has = 'image' in d or 'image_label' in d
+        tw, n = w * (.74 if has else 1), len(rs)
+        if has: self._burst(x + w * .85, y + h * .52, min(w * .17, h * .48), t['accent'], t['style'] in ('neon', 'brand'))
+        g = .07 if reg else .12
+        ih = h * .36
+        rh = (h - ih - g * n) / n
+        lw = min(1.7, tw * .2)
+        sz = self.same([r['text'] for r in rs], tw - lw - .5, rh - .06, 15)
+        ls = self.same([r['label'] for r in rs], lw - .16, rh - .04, 14, 9, True)
+        for i, r in enumerate(rs):
+            yy = y + i * (rh + g)
+            f = t['pool'][i % len(t['pool'])] if t['style'] == 'neon' else self._pick(i, n + 1)
+            self.card(x + lw * .55, yy, tw - lw * .55, rh, '', self.surface)
+            self.text(x + lw + .14, yy, tw - lw - .35, rh, r['text'], fixed=sz, color=self.on(self.surface), anchor='m', accent=self.hot(self.surface))
+            self.card(x, yy, lw, rh, r['label'], f, fixed=ls, bold=True, align='c', anchor='m', pad=.05, shape=MSO_SHAPE.PENTAGON).adjustments[0] = .18
+        yy = y + n * (rh + g)
+        a, b = (t['primary'], self.mix(t['primary'], '000000', .45)) if not t['style'] == 'brand' else (t['primary'], self.mix(t['primary'], 'FF8A00', .35))
+        self.box(x, yy, tw + (w * .06 if has else 0), ih, grad=(a, b))
+        hs = 13 if reg else 20
+        self.text(x + .2, yy + .05, 2.5, hs * 1.5 / 72, 'Insight', self.Big(hs), 10, bold=True, font=t['script'], italic=True, color=self.hot(a, 3), anchor='m')
+        self.text(x + .2, yy + hs * 1.5 / 72, tw - .5, ih - hs * 1.5 / 72 - .06, d['insight'], self.Big(17 if reg else 25), 11, bold=True, color=self.on(a), accent=self.hot(a, 3), anchor='m')
+        if has: self.picture(x + w * .71, y, w * .29, h, d.get('image'), d.get('image_label', 'nhân vật tách nền'), cutout=d.get('cutout'))
+
+    def l_splash(self, d):
+        """Khối big idea nằm được trong grid. label, idea, message, image (tách nền: cutout), tags: [..]"""
+        x, y, w, h = self.frame(d, d.get('dark'))
+        t, reg = self.t, self.region
+        a = t['primary']
+        b = self.mix(a, '000000', .5) if t['style'] != 'brand' else self.mix(a, 'FF8A00', .4)
+        self.box(x, y, w, h, grad=(a, b), angle=330)
+        has = 'image' in d or 'image_label' in d
+        iw = w * .37 if has else 0
+        if has:
+            self._burst(x + w - iw * .55, y + h / 2, min(iw * .56, h * .46), t['accent'], t['style'] in ('neon', 'brand'))
+            self.picture(x + w - iw - .05, y + .06, iw, h - .12, d.get('image'), d.get('image_label', 'sản phẩm tách nền'), cutout=d.get('cutout'))
+        tw = w - iw - .55
+        tags = d.get('tags') or []
+        th = (.32 if reg else .5) if tags else 0
+        body = h - th - .3
+        on = self.on(a)
+        self.text(x + .28, y + .12, tw, body * .22, d.get('label', 'Big idea'), self.Big(19 if reg else 30), 11, bold=True, font=t['script'], italic=True, color=self.hot(a, 3), anchor='m')
+        idea = d['idea'].upper() if t['head'] == 'Anton' else d['idea']
+        self.text(x + .28, y + .12 + body * .22, tw, body * .46, idea, self.Big(38 if reg else 60), 16, bold=True, font=t['head'], color=on, accent=self.hot(a, 3), anchor='m', sp=1.0)
+        if d.get('message'): self.text(x + .28, y + .12 + body * .68, tw, body * .3, d['message'], self.Big(15 if reg else 22), 10, italic=True, color=on, accent=self.hot(a, 3), anchor='m')
+        tx = x + .28
+        for k, q in enumerate(tags):
+            bw = min(tw, .34 + sum(len(c) for c in q) * (.085 if reg else .12))
+            if tx + bw > x + .28 + tw + .1: break
+            self.card(tx, y + h - th - .12, bw, th, q, t['accent'] if k == 0 else self.mix(a, 'FFFFFF', .88), size=13, lo=9, bold=True, align='c', anchor='m', pad=.05, radius=th / 2)
+            tx += bw + .12
 
 
 # ---------------------------------------------------------------- gộp slide theo giới hạn
 # bề cao cần khi nằm trong slide ghép (phần của vùng nội dung) và có cần trọn bề ngang không
 NEED = {'rows': (.6, 1), 'stats': (.32, 0), 'cards': (.4, 1), 'chart': (.42, 0), 'table': (.45, 1), 'map': (.45, 0), 'swot': (.5, 0), 'persona': (.55, 1), 'insight': (.42, 1), 'compare': (.4, 0),
         'flow': (.42, 1), 'phases': (.6, 1), 'gantt': (.4, 1), 'risk': (.45, 1), 'matrix': (.55, 0), 'score': (.48, 0), 'tree': (.55, 1), 'network': (.5, 1), 'waterfall': (.45, 0), 'journey': (.6, 1),
-        'timeline': (.4, 1), 'pillars': (.55, 1), 'targets': (.42, 0), 'cycle': (.6, 0), 'funnel': (.45, 0), 'numbered': (.35, 0)}
+        'timeline': (.4, 1), 'pillars': (.55, 1), 'targets': (.42, 0), 'cycle': (.6, 0), 'funnel': (.45, 0), 'numbered': (.35, 0), 'hero': (.55, 1), 'ladder': (.5, 1), 'splash': (.4, 1), 'bubbles': (.4, 0)}
 
 
 def _rows(blocks):

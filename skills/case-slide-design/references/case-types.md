@@ -20,10 +20,15 @@ Nhận loại case trước, rồi lấy mạch bài và layout hợp loại đ�
 |---|---|---|
 | Bối cảnh | Thị trường đang ở đâu? | `chart`, `stats`, `funnel` (TAM–SAM–SOM) |
 | Đối thủ | Khoảng trống ở đâu? | `map`, `table` có cột tô nổi |
-| Khách hàng | Họ là ai, vướng gì? | `hero`, `persona`, `journey` |
-| Insight, ý tưởng | Vì sao họ đổi hành vi? | `insight`, `bigidea`, `compare` |
+| Khách hàng | Họ là ai, vướng gì? | `hero` có `quotes`, `bubbles`, `journey` |
+| Insight, ý tưởng | Vì sao họ đổi hành vi? | `ladder` + `splash` trên một slide, `compare` |
 | Kế hoạch | Làm gì, khi nào? | `phases`, `tactic`, `gantt` |
 | Hiệu quả | Tốn bao nhiêu, đo gì? | `budget`, `funnel`, `risk` |
+
+Riêng loại này: slide phải có hình và có giọng khách hàng.
+- Ít nhất một nửa số slide nội dung có nhân vật, sản phẩm hoặc mockup. Dùng PNG tách nền (`cutout: true`) để nhân vật đè lên khối, không đóng khung.
+- Không để cả slide toàn bảng và ô chữ. Đổi một khối chữ thành `bubbles`, `splash` hoặc `hero`.
+- Màu thương hiệu cho khối chính, màu nhấn chỉ cho nhãn và số cần nhìn; không phủ một màu lên mọi thanh.
 
 ## Logistics, vận hành
 

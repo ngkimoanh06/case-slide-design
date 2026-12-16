@@ -1,6 +1,6 @@
 {
   "name": "case-slide-design",
-  "version": "1.1.0",
-  "description": "Dựng slide giải case (.pptx) từ nội dung có sẵn, 7 kiểu, 35 layout, theo loại case và giới hạn slide.",
+  "version": "1.2.0",
+  "description": "Dựng slide giải case (.pptx) từ nội dung có sẵn, 7 kiểu, 38 layout, theo loại case và giới hạn slide.",
   "author": { "name": "ngkimoanh06" }
 }

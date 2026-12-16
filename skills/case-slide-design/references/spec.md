@@ -18,7 +18,7 @@
 | `brand`, `accent` | mã màu hex: màu chủ đạo, màu nhấn |
 | `palette` | 3–4 màu cho các khối của kiểu `neon` (tùy chọn) |
 | `sections` | tên các phần trên thanh tràn hết bề ngang ở mép trên mỗi slide, nên có 3–6 phần, tên ngắn. Bỏ trống thì lấy từ `section` của các slide |
-| `head`, `body`, `script` | đổi font. Font phải có dấu tiếng Việt |
+| `fonts` | bộ font: `montserrat` (mặc định), `be-vietnam`, `lexend`, `playfair`, `anton`, `segoe`, `arial`; hoặc tên một font; hoặc `{"head": "...", "body": "...", "accent": "..."}`. Font phải có dấu tiếng Việt |
 | `nav` | `top`, `bottom` hoặc `false`. Bỏ trống thì theo kiểu: `neon`, `consulting`, `earth` ở dưới, còn lại ở trên |
 | `heading_style` | nhãn khối trong `grid`: `bar` (dải màu hết bề ngang), `chip` (nhãn tròn và đường kẻ), `plain` (chữ và gạch chân). Ghi được cho từng khối |
 | `limit` | số slide tối đa, giống `--limit` |
@@ -49,7 +49,7 @@ Riêng kiểu `editorial`, `kicker` hiện thành tiêu đề hai cỡ: từ đ�
 
 - `grid` là các hàng, `h` là tỉ lệ chiều cao. `cols` là các cột, `w` là tỉ lệ bề ngang. `stack` xếp chồng nhiều khối trong một cột.
 - Mỗi khối nhận đúng các trường của layout tương ứng ở bảng dưới, thêm `heading` (nhãn khối) và `size` (cỡ chữ lớn nhất, mặc định 12.5).
-- Layout ghép được: `rows`, `stats`, `cards`, `chart`, `table`, `map`, `swot`, `persona`, `insight`, `compare`, `flow`, `phases`, `gantt`, `tactic`, `budget`, `risk`, `matrix`, `score`, `tree`, `network`, `waterfall`, `journey`, `timeline`, `pillars`, `targets`, `cycle`, `funnel`, `numbered`, `hero`.
+- Layout ghép được: `rows`, `stats`, `cards`, `chart`, `table`, `map`, `swot`, `persona`, `insight`, `compare`, `flow`, `phases`, `gantt`, `tactic`, `budget`, `risk`, `matrix`, `score`, `tree`, `network`, `waterfall`, `journey`, `timeline`, `pillars`, `targets`, `cycle`, `funnel`, `numbered`, `hero`, `ladder`, `splash`, `bubbles`.
 - Khối chỉ có trong grid: chữ `{"heading", "text", "hot": true}`, câu lớn `{"layout": "quote", "text"}`, ảnh `{"image" hoặc "image_label", "frame"}`.
 - `source` và `takeaway` ghi ở slide, không ghi trong khối.
 - Chỗ cần tối thiểu, theo chiều cao vùng nội dung: `chart`, `table`, `flow`, `insight` khoảng 40%; `persona`, `phases` khoảng 55%; `tactic` cả chiều cao.
@@ -95,7 +95,10 @@ Riêng kiểu `editorial`, `kicker` hiện thành tiêu đề hai cỡ: từ đ�
 | `cycle` | `center`, `steps: [{title, text}]` (3–6 bước) |
 | `funnel` | `stages: [{name, value, text}]` |
 | `numbered` | `items: [{title, text}]` |
-| `hero` | `image` hoặc `image_label`, `name`, `left`, `right`: `[{title, text}]` |
+| `hero` | `image` (PNG tách nền thì thêm `cutout: true`), `name`, `left`, `right`: `[{title, text}]`, `quotes: ["..."]` |
+| `ladder` | bậc thang insight: `rows: [{label, text}]`, `insight`, `image` + `cutout` (nhân vật đứng bên phải) |
+| `splash` | khối big idea đặt trong grid: `idea`, `message`, `label`, `tags`, `image` + `cutout` |
+| `bubbles` | câu nói của khách: `quotes: ["..."]` |
 
 `matrix`, `score`, `tree`, `network`, `waterfall`, `targets`, `cycle` nhận thêm `points`: cột "rút ra" bên phải.
 

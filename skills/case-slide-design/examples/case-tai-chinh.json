@@ -1,0 +1,376 @@
+{
+ "title": "Định giá Sữa Đồi Xanh (ví dụ minh họa)",
+ "author": "Team Ví Dụ",
+ "style": "header",
+ "brand": "1B5FAF",
+ "accent": "F28C28",
+ "sections": [
+  "Khuyến nghị",
+  "Doanh nghiệp",
+  "Định giá"
+ ],
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Case tài chính",
+   "title": "Sữa Đồi Xanh: ==mua ở giá nào?==",
+   "subtitle": "Doanh nghiệp và mọi số liệu trong bộ này là giả định, chỉ để minh họa bố cục.",
+   "team": "Team Ví Dụ",
+   "image": "img/bars.png"
+  },
+  {
+   "layout": "grid",
+   "section": "Khuyến nghị",
+   "kicker": "Tóm tắt",
+   "title": "Nên mua 35% cổ phần nếu giá dưới 92 tỷ",
+   "source": "Số liệu giả định để minh họa",
+   "grid": [
+    {
+     "h": 1,
+     "cols": [
+      {
+       "w": 6,
+       "heading": "Giá trị 100% vốn (tỷ đồng)",
+       "layout": "table",
+       "headers": [
+        "Phương pháp",
+        "Thấp",
+        "Giữa",
+        "Cao"
+       ],
+       "highlight_col": 2,
+       "rows": [
+        [
+         "Dòng tiền chiết khấu",
+         "245",
+         "**285**",
+         "330"
+        ],
+        [
+         "So sánh EV/EBITDA",
+         "230",
+         "**268**",
+         "300"
+        ],
+        [
+         "Giao dịch tương tự",
+         "240",
+         "**275**",
+         "315"
+        ],
+        [
+         "Bình quân",
+         "238",
+         "**276**",
+         "315"
+        ]
+       ]
+      },
+      {
+       "w": 5,
+       "stack": [
+        {
+         "w": 1,
+         "heading": "Đề xuất",
+         "layout": "stats",
+         "stats": [
+          {
+           "value": "92 tỷ",
+           "label": "giá trần cho 35%",
+           "hot": true
+          },
+          {
+           "value": "24%",
+           "label": "IRR sau 5 năm"
+          }
+         ]
+        },
+        {
+         "w": 1,
+         "heading": "Điều kiện đi kèm",
+         "text": [
+          "Hai ghế trong hội đồng quản trị",
+          "Quyền bán lại sau năm thứ 5",
+          "Kiểm toán lại hàng tồn kho"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Doanh nghiệp",
+   "kicker": "Sức khỏe tài chính",
+   "title": "Doanh thu tăng đều, nhưng tiền đang kẹt ở hàng tồn kho",
+   "grid": [
+    {
+     "h": 2.1,
+     "cols": [
+      {
+       "w": 1,
+       "heading": "Doanh thu (tỷ)",
+       "layout": "chart",
+       "chart": {
+        "type": "column",
+        "categories": [
+         "2022",
+         "2023",
+         "2024",
+         "2025"
+        ],
+        "series": [
+         {
+          "name": "Tỷ",
+          "values": [
+           148,
+           176,
+           204,
+           238
+          ]
+         }
+        ],
+        "highlight": 3
+       }
+      },
+      {
+       "w": 1,
+       "heading": "Biên EBITDA",
+       "layout": "chart",
+       "chart": {
+        "type": "line",
+        "categories": [
+         "2022",
+         "2023",
+         "2024",
+         "2025"
+        ],
+        "series": [
+         {
+          "name": "EBITDA",
+          "values": [
+           0.121,
+           0.128,
+           0.137,
+           0.142
+          ]
+         }
+        ],
+        "format": "0.0%"
+       }
+      },
+      {
+       "w": 1,
+       "heading": "Ngày tồn kho",
+       "layout": "chart",
+       "chart": {
+        "type": "column",
+        "categories": [
+         "2022",
+         "2023",
+         "2024",
+         "2025"
+        ],
+        "series": [
+         {
+          "name": "Ngày",
+          "values": [
+           48,
+           56,
+           67,
+           79
+          ]
+         }
+        ],
+        "highlight": 3
+       }
+      }
+     ]
+    },
+    {
+     "h": 2.6,
+     "cols": [
+      {
+       "layout": "waterfall",
+       "steps": [
+        {
+         "name": "Doanh thu",
+         "value": 238,
+         "total": true
+        },
+        {
+         "name": "Nguyên liệu",
+         "value": -133
+        },
+        {
+         "name": "Bán hàng",
+         "value": -54
+        },
+        {
+         "name": "Quản lý",
+         "value": -17
+        },
+        {
+         "name": "Khấu hao, lãi vay",
+         "value": -13
+        },
+        {
+         "name": "Thuế",
+         "value": -4
+        },
+        {
+         "name": "Lợi nhuận",
+         "value": null,
+         "total": true
+        }
+       ],
+       "points": null,
+       "heading": "Từ doanh thu tới lợi nhuận 2025 (tỷ đồng)",
+       "w": 8
+      },
+      {
+       "w": 4,
+       "heading": "Rút ra",
+       "text": [
+        "Giá sữa tăng 5% làm lợi nhuận giảm gần **40%**",
+        "Chi phí bán hàng cao hơn ngành **4 điểm**",
+        "Tồn kho về 45 ngày giải phóng khoảng **19 tỷ**"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": "Số liệu giả định để minh họa"
+  },
+  {
+   "layout": "grid",
+   "section": "Định giá",
+   "kicker": "Đáng giá bao nhiêu",
+   "title": "Giá trần 92 tỷ vẫn đứng vững khi chi phí vốn lên 14%",
+   "grid": [
+    {
+     "h": 2.5,
+     "cols": [
+      {
+       "w": 4.6,
+       "heading": "Dòng tiền khoản đầu tư (tỷ)",
+       "layout": "chart",
+       "chart": {
+        "type": "column",
+        "categories": [
+         "Năm 0",
+         "Năm 1",
+         "Năm 2",
+         "Năm 3",
+         "Năm 4",
+         "Năm 5"
+        ],
+        "series": [
+         {
+          "name": "Dòng tiền",
+          "values": [
+           -92,
+           5,
+           7,
+           9,
+           12,
+           219
+          ]
+         }
+        ],
+        "posneg": true
+       }
+      },
+      {
+       "layout": "table",
+       "headers": [
+        "Chi phí vốn",
+        "Tăng trưởng 2%",
+        "Tăng trưởng 3%",
+        "Tăng trưởng 4%"
+       ],
+       "highlight_col": 2,
+       "rows": [
+        [
+         "12%",
+         "291",
+         "**318**",
+         "352"
+        ],
+        [
+         "13%",
+         "263",
+         "**285**",
+         "312"
+        ],
+        [
+         "14%",
+         "240",
+         "**265**",
+         "281"
+        ]
+       ],
+       "heading": "Độ nhạy giá trị vốn (tỷ)",
+       "w": 4.8
+      },
+      {
+       "w": 2.6,
+       "heading": "Kết quả",
+       "layout": "stats",
+       "stats": [
+        {
+         "value": "24%",
+         "label": "IRR",
+         "hot": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "h": 2.4,
+     "cols": [
+      {
+       "layout": "risk",
+       "risks": [
+        {
+         "risk": "Giá sữa nguyên liệu tăng",
+         "cause": "Phụ thuộc hai trang trại",
+         "l": 4,
+         "i": 5,
+         "action": "Hợp đồng giá ba năm, thêm trang trại thứ ba"
+        },
+        {
+         "risk": "Khó thoái vốn",
+         "cause": "Công ty chưa niêm yết",
+         "l": 3,
+         "i": 4,
+         "action": "Quyền bán lại cho cổ đông sáng lập"
+        },
+        {
+         "risk": "Tồn kho xấu",
+         "cause": "Dự báo bằng kinh nghiệm",
+         "l": 3,
+         "i": 3,
+         "action": "Kiểm kê lại, trừ thẳng vào giá mua"
+        }
+       ],
+       "heading": "Rủi ro phải khóa trước khi ký",
+       "w": 1
+      }
+     ]
+    }
+   ],
+   "source": "Số liệu giả định để minh họa"
+  },
+  {
+   "layout": "closing",
+   "title": "Mua, ==dưới 92 tỷ==",
+   "subtitle": "Bước tiếp theo: kiểm toán tồn kho trong 4 tuần.",
+   "team": "Team Ví Dụ",
+   "image": "img/bars.png"
+  }
+ ]
+}

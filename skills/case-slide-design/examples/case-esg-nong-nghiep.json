@@ -1,0 +1,321 @@
+{
+ "title": "Lúa Ấm: lúa phát thải thấp cùng nông hộ (ví dụ minh họa)",
+ "author": "Team Ví Dụ",
+ "style": "earth",
+ "brand": "6B7A2A",
+ "accent": "C8641B",
+ "sections": [
+  "Bối cảnh",
+  "Mô hình",
+  "Tác động"
+ ],
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Case ESG và tác động xã hội",
+   "title": "Lúa Ấm: ruộng bớt nước, ==nhà thêm tiền==",
+   "subtitle": "Doanh nghiệp và mọi số liệu trong bộ này là giả định, chỉ để minh họa bố cục.",
+   "team": "Team Ví Dụ",
+   "image": "img/farm.png"
+  },
+  {
+   "layout": "grid",
+   "section": "Bối cảnh",
+   "kicker": "Vì sao bây giờ",
+   "title": "Nông hộ bị kẹp giữa ==chi phí tăng, nước thiếu và giá thấp==",
+   "grid": [
+    {
+     "h": 1.5,
+     "cols": [
+      {
+       "w": 1,
+       "heading": "Ba sức ép",
+       "layout": "numbered",
+       "items": [
+        {
+         "title": "Phân bón 38% chi phí",
+         "text": "Bón dư 30 kg đạm mỗi hecta theo thói quen"
+        },
+        {
+         "title": "Thiếu nước 45 ngày",
+         "text": "Ruộng ngập vừa tốn nước vừa sinh mê-tan"
+        },
+        {
+         "title": "Giá thấp hơn 12%",
+         "text": "Không có dữ liệu nên không vào được hợp đồng"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "h": 3,
+     "cols": [
+      {
+       "layout": "network",
+       "tiers": [
+        {
+         "name": "Đầu vào",
+         "nodes": [
+          {
+           "name": "Ngân hàng",
+           "note": "vay vụ 6,5%"
+          },
+          {
+           "name": "Cty phân bón",
+           "note": "bán theo toa"
+          }
+         ]
+        },
+        {
+         "name": "Sản xuất",
+         "nodes": [
+          {
+           "name": "1.200 nông hộ",
+           "note": "1.800 hecta",
+           "hot": true
+          }
+         ]
+        },
+        {
+         "name": "Thu mua",
+         "nodes": [
+          {
+           "name": "Lúa Ấm",
+           "note": "bao tiêu, cộng 8%",
+           "hot": true
+          }
+         ]
+        },
+        {
+         "name": "Đầu ra",
+         "nodes": [
+          {
+           "name": "Nhà bán lẻ EU"
+          },
+          {
+           "name": "Quỹ carbon"
+          }
+         ]
+        }
+       ],
+       "links": [
+        [
+         "Ngân hàng",
+         "1.200 nông hộ",
+         "vốn"
+        ],
+        [
+         "Cty phân bón",
+         "1.200 nông hộ",
+         "vật tư"
+        ],
+        [
+         "1.200 nông hộ",
+         "Lúa Ấm",
+         "lúa"
+        ],
+        [
+         "Lúa Ấm",
+         "Nhà bán lẻ EU",
+         "gạo"
+        ],
+        [
+         "Lúa Ấm",
+         "Quỹ carbon",
+         "tín chỉ"
+        ]
+       ],
+       "heading": "Ai góp gì trong chuỗi giá trị",
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Mô hình",
+   "kicker": "Một vụ lúa",
+   "title": "Ruộng tốn ít nước, ít phân hơn ==mà sản lượng giữ nguyên==",
+   "grid": [
+    {
+     "h": 1,
+     "cols": [
+      {
+       "layout": "cycle",
+       "center": "0 kg rơm ==bị đốt==",
+       "steps": [
+        {
+         "title": "Gieo thưa",
+         "text": "80 kg giống/ha"
+        },
+        {
+         "title": "Tưới ướt khô xen kẽ",
+         "text": "Bớt 30% nước"
+        },
+        {
+         "title": "Thu rơm",
+         "text": "Máy cuộn dùng chung"
+        },
+        {
+         "title": "Ủ phân",
+         "text": "Trả lại ruộng vụ sau"
+        }
+       ],
+       "points": null,
+       "heading": "Vòng không bỏ phí",
+       "w": 6.4
+      },
+      {
+       "layout": "targets",
+       "base_label": "Trước",
+       "target_label": "Sau 2 vụ",
+       "rows": [
+        {
+         "name": "Nước tưới (m³)",
+         "base": 9000,
+         "target": 6300
+        },
+        {
+         "name": "Phân đạm (kg)",
+         "base": 130,
+         "target": 100
+        },
+        {
+         "name": "Sản lượng (tấn)",
+         "base": 6.2,
+         "target": 6.3
+        },
+        {
+         "name": "Thu nhập ròng (triệu)",
+         "base": 19,
+         "target": 23
+        }
+       ],
+       "heading": "Trên mỗi hecta",
+       "w": 5.6
+      }
+     ]
+    }
+   ],
+   "source": "Số liệu giả định để minh họa",
+   "takeaway": "Nông hộ ==không trả tiền trước== cho máy và cảm biến"
+  },
+  {
+   "layout": "grid",
+   "section": "Tác động",
+   "kicker": "E, S, G và lộ trình",
+   "title": "Ba nhóm tác động đo được, ==chỉ mở rộng khi nông hộ muốn ở lại==",
+   "grid": [
+    {
+     "h": 3,
+     "cols": [
+      {
+       "layout": "pillars",
+       "pillars": [
+        {
+         "letter": "E",
+         "title": "Môi trường",
+         "text": [
+          "Tưới ướt khô xen kẽ",
+          "Không đốt rơm",
+          "Giảm 30 kg đạm/ha"
+         ],
+         "kpi": "−40%",
+         "kpi_label": "khí mê-tan mỗi vụ",
+         "color": "6B7A2A"
+        },
+        {
+         "letter": "S",
+         "title": "Xã hội",
+         "text": [
+          "Bao tiêu cộng 8% giá",
+          "42% tổ trưởng là nữ",
+          "Vay vụ không thế chấp"
+         ],
+         "kpi": "+21%",
+         "kpi_label": "thu nhập ròng mỗi hecta",
+         "color": "B8560F"
+        },
+        {
+         "letter": "G",
+         "title": "Quản trị",
+         "text": [
+          "Hợp đồng ba bên công khai",
+          "Đo độc lập mỗi vụ",
+          "Quỹ rủi ro do nông hộ đồng quản"
+         ],
+         "kpi": "100%",
+         "kpi_label": "ruộng có nhật ký số",
+         "color": "4A4032"
+        }
+       ],
+       "base": "Nền móng: nhật ký ruộng bằng ảnh, dùng chung cho cả ba nhóm",
+       "heading": "Ba nhóm tác động",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "h": 2.3,
+     "cols": [
+      {
+       "layout": "phases",
+       "phases": [
+        {
+         "name": "Thử",
+         "time": "2 vụ đầu"
+        },
+        {
+         "name": "Nhân",
+         "time": "Năm 2–3"
+        },
+        {
+         "name": "Tự chạy",
+         "time": "Năm 4–5"
+        }
+       ],
+       "rows": [
+        {
+         "label": "Quy mô",
+         "cells": [
+          "120 hộ, 180 ha",
+          "1.200 hộ, 1.800 ha",
+          "6.000 hộ, 9.000 ha"
+         ]
+        },
+        {
+         "label": "Ai trả tiền",
+         "hot": true,
+         "cells": [
+          "Doanh nghiệp",
+          "Doanh nghiệp và tín chỉ",
+          "Tín chỉ và giá cộng thêm"
+         ]
+        },
+        {
+         "label": "Cổng kiểm tra",
+         "cells": [
+          "80% hộ đăng ký vụ hai",
+          "Mê-tan giảm trên 35%",
+          "Hợp tác xã tự vận hành"
+         ]
+        }
+       ],
+       "heading": "Ba chặng",
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "closing",
+   "title": "Ruộng bớt nước, ==nhà thêm tiền==",
+   "subtitle": "Việc đầu tiên: 120 hộ, vụ hè thu.",
+   "team": "Team Ví Dụ",
+   "image": "img/farm.png"
+  }
+ ]
+}

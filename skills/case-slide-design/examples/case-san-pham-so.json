@@ -1,0 +1,379 @@
+{
+ "title": "Kèo: đặt món nhóm không cần hỏi từng người (ví dụ minh họa)",
+ "author": "Team Ví Dụ",
+ "style": "brand",
+ "brand": "4B2BBF",
+ "accent": "FFB347",
+ "sections": [
+  "Vấn đề",
+  "Người dùng",
+  "Giải pháp",
+  "Đo lường"
+ ],
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Case sản phẩm số",
+   "title": "Kèo: cả nhóm ăn, ==một người khỏi mệt==",
+   "subtitle": "Doanh nghiệp và mọi số liệu trong bộ này là giả định, chỉ để minh họa bố cục.",
+   "team": "Team Ví Dụ",
+   "image": "img/phone.png"
+  },
+  {
+   "layout": "grid",
+   "section": "Vấn đề",
+   "kicker": "Thực trạng",
+   "title": "Đơn nhóm lời gấp ba nhưng ==hai phần ba bị bỏ giữa chừng==",
+   "source": "Số liệu giả định để minh họa",
+   "grid": [
+    {
+     "h": 1,
+     "cols": [
+      {
+       "w": 7,
+       "heading": "Phễu đơn nhóm hiện tại",
+       "layout": "funnel",
+       "stages": [
+        {
+         "name": "Mở giỏ nhóm",
+         "value": "100%",
+         "text": "90.000 giỏ mỗi tháng"
+        },
+        {
+         "name": "Đủ món",
+         "value": "58%",
+         "text": "Chờ bạn bè trả lời"
+        },
+        {
+         "name": "Tới thanh toán",
+         "value": "41%",
+         "text": "Người tạo phải ứng tiền"
+        },
+        {
+         "name": "Đặt xong",
+         "value": "33%",
+         "text": "30.000 đơn mỗi tháng"
+        }
+       ]
+      },
+      {
+       "w": 5,
+       "stack": [
+        {
+         "w": 1,
+         "heading": "Vì sao đáng làm",
+         "layout": "stats",
+         "stats": [
+          {
+           "value": "285.000đ",
+           "label": "giá trị đơn nhóm"
+          },
+          {
+           "value": "92.000đ",
+           "label": "giá trị đơn lẻ"
+          }
+         ]
+        },
+        {
+         "w": 1,
+         "heading": "Bỏ vì đâu",
+         "text": [
+          "46% vì chờ bạn chọn món quá lâu",
+          "31% vì ngại đòi tiền",
+          "23% lý do khác"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Người dùng",
+   "kicker": "Ai đang mệt",
+   "title": "Người lên kèo ==làm giúp cả nhóm== nên phải được nhẹ việc nhất",
+   "grid": [
+    {
+     "h": 2.9,
+     "cols": [
+      {
+       "layout": "hero",
+       "w": 8.4,
+       "name": "Hân, 23 tuổi",
+       "image": "img/c_app.png",
+       "cutout": true,
+       "left": [
+        {
+         "title": "Muốn",
+         "text": "Chốt món cho 6 người trong 10 phút"
+        },
+        {
+         "title": "Thói quen",
+         "text": "Đặt trưa 3 lần mỗi tuần"
+        }
+       ],
+       "right": [
+        {
+         "title": "Ngại",
+         "text": "Nhắc người trả lời chậm"
+        },
+        {
+         "title": "Sợ",
+         "text": "Ứng tiền rồi phải đòi 35.000đ"
+        }
+       ]
+      },
+      {
+       "w": 3.6,
+       "heading": "Nghe được",
+       "layout": "bubbles",
+       "quotes": [
+        "Hỏi ý kiến mất nửa tiếng",
+        "Thôi khỏi trả tui cũng được",
+        "Ai chưa chọn món?"
+       ]
+      }
+     ]
+    },
+    {
+     "h": 2.5,
+     "cols": [
+      {
+       "layout": "journey",
+       "stages": [
+        "Rủ nhau",
+        "Chọn quán",
+        "Chốt món",
+        "Trả tiền",
+        "Nhận đồ",
+        "Đòi tiền"
+       ],
+       "rows": [
+        {
+         "label": "Đang làm gì",
+         "cells": [
+          "Nhắn nhóm chat",
+          "Gửi 5 link",
+          "Hỏi từng người",
+          "Ứng cho cả nhóm",
+          "Chia túi",
+          "Nhắn riêng từng bạn"
+         ]
+        },
+        {
+         "label": "Cơ hội",
+         "hot": true,
+         "cells": [
+          "Link mời",
+          "Bỏ phiếu",
+          "Đếm ngược",
+          "Trả riêng",
+          "Dán tên món",
+          "Không cần nữa"
+         ]
+        }
+       ],
+       "mood": [
+        5,
+        3,
+        1,
+        2,
+        4,
+        1
+       ],
+       "mood_notes": [
+        "Hào hứng",
+        "Phân vân",
+        "Mệt",
+        "Lo",
+        "Vui",
+        "Ngại"
+       ],
+       "heading": "Hành trình đặt món nhóm",
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Giải pháp",
+   "kicker": "Cơ chế",
+   "title": "Hẹn giờ chốt và trả riêng ==xóa hai chỗ nghẽn nhất==",
+   "grid": [
+    {
+     "h": 1,
+     "cols": [
+      {
+       "layout": "tactic",
+       "split": 0.48,
+       "blocks": [
+        {
+         "label": "Hẹn giờ chốt",
+         "text": "Giỏ tự đóng sau 10 phút. Ai chưa chọn thì lấy món đã ăn lần trước."
+        },
+        {
+         "label": "Trả riêng",
+         "text": "Mỗi người trả phần mình ngay khi chọn. Đơn gửi đi khi đủ 80% đã trả."
+        },
+        {
+         "label": "Dán tên",
+         "text": "Quán in tên lên từng món, khỏi chia lại."
+        }
+       ],
+       "mockups": [
+        {
+         "image": "img/s_green.png",
+         "frame": "phone",
+         "caption": "Giỏ chung đếm ngược"
+        },
+        {
+         "image": "img/s_seat.png",
+         "frame": "phone",
+         "caption": "Ai đã chọn, ai đã trả"
+        }
+       ],
+       "heading": "Ba thay đổi trong giỏ chung",
+       "w": 7
+      },
+      {
+       "layout": "matrix",
+       "axes": {
+        "x": "Công sức phát triển",
+        "y": "Giá trị cho người dùng"
+       },
+       "quads": [
+        {
+         "title": "Làm ngay",
+         "text": [
+          "Hẹn giờ chốt",
+          "Trả riêng qua ví"
+         ],
+         "hot": true
+        },
+        {
+         "title": "Lên kế hoạch",
+         "text": [
+          "Gợi ý món theo nhóm",
+          "Dán tên tại quán"
+         ]
+        },
+        {
+         "title": "Làm khi rảnh",
+         "text": [
+          "Nhãn dán trong giỏ"
+         ]
+        },
+        {
+         "title": "Chưa làm",
+         "text": [
+          "Gọi video trong giỏ"
+         ]
+        }
+       ],
+       "heading": "Làm gì trước",
+       "w": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Đo lường",
+   "kicker": "Mục tiêu và lộ trình",
+   "title": "Thành công là khi ==một nửa giỏ nhóm thành đơn==",
+   "grid": [
+    {
+     "h": 2.9,
+     "cols": [
+      {
+       "layout": "targets",
+       "base_label": "Hiện tại",
+       "target_label": "Sau 2 quý",
+       "rows": [
+        {
+         "name": "Giỏ nhóm thành đơn",
+         "base": 33,
+         "target": 50,
+         "unit": "%",
+         "note": "+17 điểm"
+        },
+        {
+         "name": "Thời gian chốt (phút)",
+         "base": 27,
+         "target": 10
+        },
+        {
+         "name": "Đơn nhóm mỗi tháng",
+         "base": 30000,
+         "target": 52000
+        },
+        {
+         "name": "Phàn nàn chia tiền (mỗi 1.000 đơn)",
+         "base": 18,
+         "target": 5
+        }
+       ],
+       "heading": "Mục tiêu sau 2 quý",
+       "w": 7.6
+      },
+      {
+       "w": 4.4,
+       "heading": "Cách đo",
+       "text": [
+        "Thử với **5%** người dùng trong 4 tuần",
+        "So với nhóm không đổi gì",
+        "Dừng nếu tỷ lệ hủy đơn tăng quá 1 điểm"
+       ]
+      }
+     ]
+    },
+    {
+     "h": 2,
+     "cols": [
+      {
+       "w": 1,
+       "heading": "Lộ trình",
+       "layout": "timeline",
+       "events": [
+        {
+         "time": "Tuần 1–4",
+         "title": "Thử 5%",
+         "text": "Hẹn giờ chốt, trả riêng",
+         "hot": true
+        },
+        {
+         "time": "Tuần 5–8",
+         "title": "Mở 50%",
+         "text": "Sửa theo phản hồi quán"
+        },
+        {
+         "time": "Quý 2",
+         "title": "Mở toàn bộ",
+         "text": "Thêm dán tên món"
+        },
+        {
+         "time": "Quý 3",
+         "title": "Gợi ý món",
+         "text": "Theo lịch sử của nhóm"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": "Số liệu giả định để minh họa"
+  },
+  {
+   "layout": "closing",
+   "title": "Một người rủ, ==cả nhóm lo==",
+   "subtitle": "Bước tiếp theo: thử với 5% người dùng trong 4 tuần.",
+   "team": "Team Ví Dụ",
+   "image": "img/phone.png"
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "title": "May Phương Nam: giữ công nhân (ví dụ minh họa)",
+ "author": "Team Ví Dụ",
+ "style": "editorial",
+ "brand": "B5384F",
+ "accent": "E0913A",
+ "sections": [
+  "Vấn đề",
+  "Nguyên nhân",
+  "Giải pháp",
+  "Thực hiện"
+ ],
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Case nhân sự",
+   "title": "May Phương Nam: ==ở lại vì được lắng nghe==",
+   "subtitle": "Doanh nghiệp và mọi số liệu trong bộ này là giả định, chỉ để minh họa bố cục.",
+   "team": "Team Ví Dụ",
+   "image": "img/people.png"
+  },
+  {
+   "layout": "grid",
+   "section": "Vấn đề",
+   "kicker": "Thực trạng",
+   "title": "Mỗi năm mất 1.020 công nhân, ==tốn 15 tỷ để thay người==",
+   "source": "Số liệu giả định để minh họa",
+   "grid": [
+    {
+     "h": 1,
+     "cols": [
+      {
+       "w": 7,
+       "heading": "Tỷ lệ nghỉ việc theo thâm niên",
+       "layout": "chart",
+       "chart": {
+        "type": "column",
+        "categories": [
+         "Dưới 3 tháng",
+         "3–12 tháng",
+         "1–3 năm",
+         "Trên 3 năm"
+        ],
+        "series": [
+         {
+          "name": "Nghỉ việc",
+          "values": [
+           0.58,
+           0.36,
+           0.19,
+           0.08
+          ]
+         }
+        ],
+        "highlight": 0,
+        "format": "0%"
+       }
+      },
+      {
+       "w": 5,
+       "stack": [
+        {
+         "w": 1,
+         "heading": "Quy mô",
+         "layout": "stats",
+         "stats": [
+          {
+           "value": "34%",
+           "label": "nghỉ việc mỗi năm",
+           "hot": true
+          },
+          {
+           "value": "3.000",
+           "label": "công nhân"
+          }
+         ]
+        },
+        {
+         "w": 1,
+         "heading": "Cái giá",
+         "text": [
+          "15 triệu cho mỗi lần tuyển và đào tạo",
+          "Chuyền mới đạt 60% năng suất trong 6 tuần",
+          "Đơn trễ tăng từ 4% lên 11%"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Nguyên nhân",
+   "kicker": "Root cause",
+   "title": "Lương không đứng đầu, ==tổ trưởng mới là lý do số một==",
+   "grid": [
+    {
+     "h": 2.6,
+     "cols": [
+      {
+       "layout": "tree",
+       "root": "Vì sao nghỉ trong 3 tháng đầu?",
+       "branches": [
+        {
+         "name": "Tổ trưởng",
+         "hot": true,
+         "children": [
+          {
+           "name": "Bị mắng trước cả chuyền (41%)",
+           "hot": true
+          },
+          "Không ai chỉ việc tuần đầu (27%)"
+         ]
+        },
+        {
+         "name": "Giờ giấc",
+         "children": [
+          "Tăng ca báo trước chưa tới 2 giờ",
+          "Không đổi được ca khi con ốm"
+         ]
+        },
+        {
+         "name": "Thu nhập",
+         "children": [
+          "Chưa hiểu cách tính lương sản phẩm"
+         ]
+        }
+       ],
+       "heading": "Vì sao nghỉ trong 3 tháng đầu",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "h": 2.8,
+     "cols": [
+      {
+       "layout": "journey",
+       "stages": [
+        "Ngày 1",
+        "Ngày 3",
+        "Tuần 2",
+        "Tuần 6",
+        "Ngày 90"
+       ],
+       "rows": [
+        {
+         "label": "Chuyện gì xảy ra",
+         "cells": [
+          "Nhận đồng phục",
+          "Vào chuyền một mình",
+          "Quen tay",
+          "Hết hỗ trợ lương",
+          "Ký chính thức"
+         ]
+        },
+        {
+         "label": "Cần có",
+         "hot": true,
+         "cells": [
+          "Người đón",
+          "Bạn kèm",
+          "Lời khen",
+          "Giải thích lương",
+          "Lộ trình bậc thợ"
+         ]
+        }
+       ],
+       "mood": [
+        4,
+        1,
+        3,
+        1,
+        4
+       ],
+       "mood_notes": [
+        "Háo hức",
+        "Lạc lõng",
+        "Ổn dần",
+        "Hụt hẫng",
+        "Yên tâm"
+       ],
+       "heading": "Hành trình 90 ngày của người mới",
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Giải pháp",
+   "kicker": "New deal",
+   "title": "Người mới cần ==một người để hỏi== hơn một cuốn sổ tay",
+   "grid": [
+    {
+     "h": 2.7,
+     "cols": [
+      {
+       "layout": "hero",
+       "image": "img/c_worker.png",
+       "cutout": true,
+       "name": "Tâm, 22 tuổi",
+       "left": [
+        {
+         "title": "Hoàn cảnh",
+         "text": "Từ An Giang lên, ở trọ bốn người"
+        },
+        {
+         "title": "Nói gì",
+         "text": "“Em làm sai mà không biết sai chỗ nào.”"
+        }
+       ],
+       "right": [
+        {
+         "title": "Sợ gì",
+         "text": "Bị la trước mặt mọi người"
+        },
+        {
+         "title": "Ở lại nếu",
+         "text": "Có người kèm và biết tháng này được bao nhiêu"
+        }
+       ],
+       "heading": "Người mới là ai",
+       "w": 8.4
+      },
+      {
+       "w": 3.6,
+       "heading": "Công nhân nói",
+       "layout": "bubbles",
+       "quotes": [
+        "Làm sai mà không biết sai chỗ nào",
+        "Chiều mới báo tăng ca tối",
+        "Lương tháng này tính sao?"
+       ]
+      }
+     ]
+    },
+    {
+     "h": 2.4,
+     "cols": [
+      {
+       "layout": "compare",
+       "left": {
+        "title": "Hiện nay",
+        "text": [
+         "Tổ trưởng lên từ thợ giỏi, không được dạy quản lý",
+         "Người mới tự xoay ngày đầu",
+         "Tăng ca báo sát giờ"
+        ]
+       },
+       "right": {
+        "title": "Sau 6 tháng",
+        "text": [
+         "Tổ trưởng học 24 giờ, thưởng theo tỷ lệ giữ người",
+         "Mỗi người mới có một bạn kèm 30 ngày",
+         "Lịch tăng ca chốt trước 24 giờ"
+        ]
+       },
+       "bridge": "3,6 tỷ",
+       "heading": "Đổi tổ trưởng trước, rồi mới tới lương",
+       "w": 1
+      }
+     ]
+    }
+   ],
+   "dark": true
+  },
+  {
+   "layout": "grid",
+   "section": "Thực hiện",
+   "kicker": "Action plan",
+   "title": "Bỏ 3,6 tỷ để ==giữ lại 5,3 tỷ mỗi năm==",
+   "grid": [
+    {
+     "h": 2.5,
+     "cols": [
+      {
+       "layout": "gantt",
+       "periods": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+       ],
+       "tasks": [
+        {
+         "name": "Đào tạo tổ trưởng",
+         "start": 0,
+         "end": 1,
+         "group": "a",
+         "label": "24 giờ học"
+        },
+        {
+         "name": "Bạn kèm 30 ngày",
+         "start": 1,
+         "end": 5,
+         "group": "b"
+        },
+        {
+         "name": "Lịch tăng ca trước 24 giờ",
+         "start": 1,
+         "end": 5,
+         "group": "b"
+        },
+        {
+         "name": "Bảng lương dễ hiểu",
+         "start": 2,
+         "end": 3,
+         "group": "c"
+        },
+        {
+         "name": "Thử 4 chuyền",
+         "start": 1,
+         "end": 2,
+         "group": "a",
+         "label": "Thử"
+        },
+        {
+         "name": "Nhân ra 50 chuyền",
+         "start": 3,
+         "end": 5,
+         "group": "a",
+         "label": "Nhân rộng"
+        }
+       ],
+       "milestones": [
+        {
+         "at": 2,
+         "label": "Nghỉ việc dưới 35%"
+        },
+        {
+         "at": 5,
+         "label": "Đủ 50 chuyền"
+        }
+       ],
+       "heading": "Lịch 6 tháng",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "h": 2.4,
+     "cols": [
+      {
+       "layout": "waterfall",
+       "steps": [
+        {
+         "name": "Chi phí nghỉ việc",
+         "value": 15.3,
+         "total": true
+        },
+        {
+         "name": "Tổ trưởng",
+         "value": -2.7
+        },
+        {
+         "name": "Bạn kèm",
+         "value": -1.8
+        },
+        {
+         "name": "Lịch, bảng lương",
+         "value": -0.8
+        },
+        {
+         "name": "Sau 1 năm",
+         "value": null,
+         "total": true
+        }
+       ],
+       "lower_is_better": true,
+       "format": "{:.1f}",
+       "points": null,
+       "heading": "Chi phí nghỉ việc mỗi năm (tỷ đồng)",
+       "w": 7.8
+      },
+      {
+       "w": 4.2,
+       "heading": "Sau một năm",
+       "layout": "stats",
+       "stats": [
+        {
+         "value": "34 → 22%",
+         "label": "tỷ lệ nghỉ việc",
+         "hot": true
+        },
+        {
+         "value": "8 tháng",
+         "label": "hoàn vốn"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": "Số liệu giả định để minh họa"
+  },
+  {
+   "layout": "closing",
+   "title": "Ở lại vì ==được lắng nghe==",
+   "subtitle": "Bước tiếp theo: chọn 4 chuyền thử trong tháng này.",
+   "team": "Team Ví Dụ",
+   "image": "img/people.png"
+  }
+ ]
+}

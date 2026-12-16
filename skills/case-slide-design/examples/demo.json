@@ -1,68 +1,747 @@
 {
-  "title": "Trạm Mộc: đề xuất chiến dịch (ví dụ minh họa)",
-  "author": "Team Ví Dụ",
-  "style": "tabs",
-  "brand": "8A1C5A",
-  "accent": "F5A524",
-  "sections": ["Tổng quan", "Thị trường", "Khách hàng", "Chiến lược", "Triển khai", "Hiệu quả"],
-  "slides": [
-    {"layout": "cover", "kicker": "Vòng 2 · Marketing Proposal", "title": "Trạm Mộc: cà phê cho ==lúc cần yên==", "subtitle": "Thương hiệu và mọi số liệu trong bộ này là giả định, chỉ để minh họa bố cục.", "team": "Team Ví Dụ", "image_label": "ảnh sản phẩm hoặc mascot, tách nền"},
-
-    {"layout": "grid", "section": "Tổng quan", "kicker": "Executive summary", "title": "Bán ==một giờ yên tĩnh==, không bán thêm một ly cà phê", "grid": [
-      {"h": 3.5, "cols": [
-        {"w": 7, "layout": "rows", "rows": [
-          {"label": "Situation", "text": "24 cửa hàng gần trường đại học. Khách đông lúc 7–9h, còn 14–17h chỉ lấp **38% số ghế**."},
-          {"label": "Challenge", "text": "Giảm giá giờ thấp điểm kéo được khách nhưng ăn mòn biên lợi nhuận, khách rời đi khi hết mã."},
-          {"label": "Question", "text": "Làm sao lấp ghế buổi chiều mà không phải giảm giá?"},
-          {"label": "Answer", "text": "Gói **Giờ Yên**: đặt ghế trước 60 phút, có ổ cắm, không nhạc, kèm một ly tự chọn."},
-          {"label": "Result", "text": "Sau 6 tháng lấp 60% ghế buổi chiều, doanh thu mỗi cửa hàng tăng 18%."}]},
-        {"w": 5, "stack": [
-          {"h": 1, "heading": "Insight", "layout": "quote", "text": "“Tôi sẵn sàng trả tiền để được ngồi yên. Tôi chỉ cần ai đó cho tôi ==quyền ngồi lại==.”"},
-          {"h": 1, "heading": "Mục tiêu sau 6 tháng", "layout": "stats", "stats": [{"value": "60%", "label": "ghế 14–17h được lấp", "note": "hiện tại 38%"}, {"value": "+18%", "label": "doanh thu mỗi quán", "note": "so với cùng kỳ"}, {"value": "45%", "label": "khách quay lại", "note": "trong 30 ngày", "hot": true}]}]}]},
-      {"h": 1.7, "cols": [{"heading": "Kế hoạch ba giai đoạn, tổng ngân sách 1,2 tỷ", "layout": "flow", "steps": [{"title": "Gợi mở · T1–T2", "text": "Phim ngắn “Có lỗi” và 5 KOC học tập khơi đúng cảm giác ngại ngồi lâu. **350 triệu**"}, {"title": "Trải nghiệm · T3–T4", "text": "Tuần Yên tại 6 trường đưa 12.000 phiên đầu tiên vào mùa thi. **540 triệu**"}, {"title": "Duy trì · T5–T6", "text": "Thẻ 10 giờ và nhắc lịch qua Zalo để thành thói quen mỗi tuần. **210 triệu**"}]}]}]},
-
-    {"layout": "grid", "section": "Thị trường", "kicker": "Thị trường và đối thủ", "title": "Ghế trống dồn vào ==14–17h==, đúng lúc sinh viên thiếu chỗ học", "source": "Số liệu giả định để minh họa", "takeaway": "Khoảng trống: giá giữa, có ==cam kết yên tĩnh==, đặt được chỗ trước", "grid": [
-      {"h": 2.5, "cols": [
-        {"w": 5, "heading": "Tỷ lệ lấp ghế theo khung giờ", "layout": "chart", "chart": {"type": "column", "categories": ["7–9h", "9–11h", "11–14h", "14–17h", "17–20h"], "series": [{"name": "Lấp ghế", "values": [0.86, 0.64, 0.71, 0.38, 0.69]}], "highlight": 3, "format": "0%"}},
-        {"w": 3.4, "heading": "Quy mô", "layout": "stats", "stats": [{"value": "126.000", "label": "sinh viên trong bán kính 1 km"}, {"value": "3,2 lần", "label": "học ngoài nhà mỗi tuần", "hot": true}]},
-        {"w": 3.6, "heading": "Ba điều rút ra", "text": ["Mỗi chiều có **900 ghế trống** trên toàn chuỗi", "Thư viện kín chỗ từ **13h30** vào mùa thi", "Chưa chuỗi nào cho đặt ghế yên tĩnh theo giờ"]}]},
-      {"h": 2.5, "cols": [
-        {"w": 7, "heading": "So sánh lựa chọn của sinh viên", "layout": "table", "headers": ["Tiêu chí", "Chuỗi lớn", "Phòng tự học", "Thư viện", "Trạm Mộc"], "widths": [1.3, 1.3, 1.4, 1.3, 1.5], "highlight_col": 4, "rows": [["Đặt ghế trước", "Không", "Có", "Không", "**Có**"], ["Độ ồn", "Cao", "Rất thấp", "Thấp", "**Thấp**"], ["Đồ uống", "Đa dạng", "Hầu như không", "Không", "**24 món**"], ["Giá một giờ", "55.000đ", "60.000đ", "Miễn phí", "**45.000đ**"], ["Điểm yếu", "Ồn, ngại ngồi lâu", "Đắt, đơn điệu", "Hết chỗ mùa thi", "Ít người biết"]]},
-        {"w": 5, "heading": "Bản đồ định vị", "layout": "map", "axes": {"left": "Ồn", "right": "Yên tĩnh", "top": "Giá cao", "bottom": "Giá thấp"}, "items": [{"name": "Chuỗi lớn", "x": 24, "y": 74}, {"name": "Quán vỉa hè", "x": 20, "y": 22}, {"name": "Phòng tự học", "x": 82, "y": 80}, {"name": "Thư viện", "x": 84, "y": 12}, {"name": "Trạm Mộc", "x": 64, "y": 36, "hot": true}]}]}]},
-
-    {"layout": "grid", "section": "Khách hàng", "kicker": "Chân dung và insight", "title": "Vấn đề nằm ở ==cảm giác có lỗi==, không phải ở giá", "source": "Khảo sát giả định, n = 50", "grid": [
-      {"h": 3.05, "cols": [
-        {"w": 8.6, "heading": "Khách hàng mục tiêu", "layout": "persona", "name": "Minh, 21 tuổi", "image_label": "chân dung", "facts": ["Năm 3 đại học", "Ở trọ ghép", "4–6 triệu/tháng"], "cards": [{"title": "Hành vi", "text": ["Học theo phiên 50–60 phút", "Đi một mình hoặc hai người"]}, {"title": "Động lực", "text": ["Xong việc trước khi về trọ", "Có cảm giác kỷ luật"]}, {"title": "Rào cản", "text": ["Sợ tới nơi hết chỗ", "Sợ bị nhân viên để ý"]}, {"title": "Điểm chạm", "text": ["Nhóm lớp trên Zalo", "TikTok học tập"]}]},
-        {"w": 3.4, "heading": "Lý do rời quán sớm", "layout": "chart", "chart": {"type": "bar", "categories": ["Ngại ngồi lâu", "Quán ồn", "Hết ổ cắm", "Giá cao"], "series": [{"name": "Tỷ lệ", "values": [0.62, 0.48, 0.31, 0.17]}], "highlight": 0, "format": "0%"}}]},
-      {"h": 2.3, "cols": [{"heading": "Từ sự thật tới insight", "layout": "insight", "truths": [{"label": "Sự thật ngành", "text": "Quán nào cũng bán đồ uống, còn chỗ ngồi chỉ được xem là quà tặng kèm."}, {"label": "Sự thật người dùng", "text": "Sinh viên cần chỗ ngồi hơn ly nước, nhưng chưa có cách nào mua riêng."}, {"label": "Sự thật thương hiệu", "text": "Trạm Mộc có ghế rộng, đèn ấm và nhiều chỗ trống vào buổi chiều."}], "insight": "“Tôi sẵn sàng trả tiền để được ngồi yên. Tôi chỉ cần ai đó cho tôi ==quyền ngồi lại==.”"}]}]},
-
-    {"layout": "bigidea", "section": "Chiến lược", "idea": "Giờ Yên", "message": "“Một giờ này là ==của bạn==.”", "why": [{"title": "Đúng insight", "text": ["Ngồi lâu thành món hàng chính đáng, không còn là ngồi nhờ", "Thẻ gỗ trên bàn là tín hiệu nhìn thấy được: giờ này của bạn", "Giá rõ ràng nên khách hết ngại"]}, {"title": "Đúng thương hiệu", "text": ["Dùng ghế gỗ, đèn ấm và 900 ghế trống đã có sẵn", "Không cần mở thêm quán hay đổi thực đơn", "Nối thẳng với lời hứa “cà phê cho lúc cần yên”"]}, {"title": "Khó sao chép", "text": ["Quán đông và ồn không thể hứa yên tĩnh", "Phòng tự học không có đồ uống và không gian quán", "Dữ liệu đặt ghế theo giờ dày lên mỗi ngày"]}]},
-
-    {"layout": "grid", "section": "Chiến lược", "kicker": "Cơ chế sản phẩm", "title": "Bốn bước, ==dưới 30 giây== để có chỗ ngồi", "grid": [
-      {"h": 2.7, "cols": [
-        {"w": 8.8, "heading": "Hành trình đặt ghế", "layout": "flow", "steps": [{"title": "Quét mã", "text": "Mã đặt trên bàn, cửa kính và nhóm lớp. Mở thẳng Zalo mini app.", "result": "Không cần tải app"}, {"title": "Chọn giờ", "text": "Xem ghế trống theo thời gian thực, chọn phiên 60 phút.", "result": "Biết chắc có chỗ"}, {"title": "Trả trước", "text": "45.000đ gồm ghế và một ly tự chọn. Đổi giờ miễn phí trước 30 phút.", "result": "Không còn ngại"}, {"title": "Vào ghế", "text": "Thẻ gỗ trên bàn báo nhân viên không làm phiền tới hết giờ.", "result": "Một giờ trọn vẹn"}]},
-        {"w": 3.2, "stack": [{"h": 1, "heading": "GET – TO – BY", "text": "**GET** sinh viên ngại ngồi lâu\n**TO** trả tiền cho một giờ yên\n**BY** biến ghế trống thành món hàng có tên"}, {"h": 1, "heading": "Cam kết dịch vụ", "text": ["Dưới 55 dB trong khu yên", "Mỗi ghế một ổ cắm", "Hoàn tiền nếu hết chỗ"]}]}]},
-      {"h": 2.4, "cols": [
-        {"w": 6, "heading": "Thay đổi mong muốn", "layout": "compare", "left": {"title": "Hiện tại", "text": ["Mua một ly rồi ngồi dè chừng", "Không biết còn chỗ hay không", "Quán vắng buổi chiều"]}, "right": {"title": "Mong muốn", "text": ["Đặt trước, ngồi thoải mái", "Biết chắc có ghế và ổ cắm", "Chiều thành giờ đông thứ hai"]}},
-        {"w": 6, "heading": "Một phiên Giờ Yên lãi bao nhiêu", "layout": "table", "headers": ["Khoản", "Ly thường", "Giờ Yên"], "widths": [2, 1.2, 1.2], "highlight_col": 2, "rows": [["Doanh thu mỗi khách", "38.000đ", "**45.000đ**"], ["Nguyên liệu", "12.000đ", "12.000đ"], ["Phí nền tảng, nhắc lịch", "0đ", "2.000đ"], ["Lãi gộp", "26.000đ", "**31.000đ**"]]}]}]},
-
-    {"layout": "grid", "section": "Triển khai", "kicker": "Deployment plan", "title": "Ba giai đoạn đi từ tò mò tới ==thói quen==", "grid": [
-      {"h": 3.3, "cols": [{"layout": "phases", "phases": [{"name": "Gợi mở", "time": "Tháng 1–2"}, {"name": "Trải nghiệm", "time": "Tháng 3–4"}, {"name": "Duy trì", "time": "Tháng 5–6"}], "rows": [{"label": "Mục tiêu", "cells": ["Cho sinh viên biết có thể mua một giờ yên", "Kéo họ ngồi thử phiên đầu tiên", "Giữ họ quay lại mỗi tuần"]}, {"label": "Key hook", "hot": true, "cells": ["Phim ngắn “Có lỗi”", "Tuần Yên mùa thi", "Thẻ 10 giờ"]}, {"label": "Hỗ trợ", "cells": [["5 KOC học tập kể chuyện ngồi quán", "Mã QR ở ký túc xá và thang máy"], ["Ghép cặp bạn học qua Zalo", "Sự kiện tại 6 trường"], ["Nhắc lịch trước giờ học quen", "Bảng giờ tích lũy theo lớp"]]}, {"label": "Kênh", "cells": ["TikTok, Zalo OA, nhóm lớp, màn hình tại 24 cửa hàng"]}, {"label": "KPI", "cells": ["2 triệu lượt xem, 30.000 lượt quét", "12.000 phiên đầu", "45% quay lại trong 30 ngày"]}]}]},
-      {"h": 1.9, "cols": [{"heading": "Lịch thực hiện", "layout": "gantt", "periods": ["T1", "T2", "T3", "T4", "T5", "T6"], "tasks": [{"name": "Phim ngắn, KOC học tập", "start": 0, "end": 1, "group": "a"}, {"name": "Tuần Yên, sự kiện 6 trường", "start": 2, "end": 3, "group": "b"}, {"name": "Thẻ 10 giờ, nhắc lịch", "start": 4, "end": 5, "group": "c"}, {"name": "Đo lường, tối ưu", "start": 1, "end": 5, "group": "d"}]}]}]},
-
-    {"layout": "grid", "section": "Triển khai", "kicker": "Key hook 1 và 2", "title": "Phim ngắn khơi đúng nỗi ngại, ==Tuần Yên== cho ngồi thử ngay", "grid": [
-      {"cols": [
-        {"w": 6, "heading": "Giai đoạn 1 · Phim ngắn “Có lỗi”", "layout": "tactic", "split": 0.58, "blocks": [{"label": "Ý tưởng", "text": "Một sinh viên gọi thêm ly thứ ba chỉ để được ngồi tiếp. Câu kết: “Bạn chỉ cần một giờ.”"}, {"label": "Cách làm", "text": ["Phim 60 giây trên TikTok, 3 bản cắt 15 giây", "5 KOC quay lại chuyện của chính họ", "Mã QR ở khung hình cuối"]}, {"label": "Vì sao hiệu quả", "text": "62% khách rời quán sớm vì ngại, nên người xem thấy chính mình trong phim."}, {"label": "KPI", "text": "2 triệu lượt xem, 30.000 lượt quét mã"}], "mockups": [{"label": "khung hình phim", "frame": "phone"}]},
-        {"w": 6, "heading": "Giai đoạn 2 · Tuần Yên mùa thi", "layout": "tactic", "split": 0.58, "blocks": [{"label": "Ý tưởng", "text": "Mỗi trường có một khung giờ yên của riêng mình trong bốn tuần ôn thi."}, {"label": "Cách làm", "text": ["Phiên đầu tặng ly, vẫn trả tiền ghế", "Ảnh thẻ gỗ lên story được cộng 15 phút", "Đại sứ trường giữ bảng giờ của lớp"]}, {"label": "Vì sao hiệu quả", "text": "Thư viện kín chỗ từ 13h30 đúng lúc nhu cầu cao nhất năm."}, {"label": "KPI", "text": "12.000 phiên đầu, 35% đăng ảnh thẻ gỗ"}], "mockups": [{"label": "màn hình đặt ghế", "frame": "phone"}]}]}]},
-
-    {"layout": "grid", "section": "Hiệu quả", "kicker": "KPI, ngân sách, rủi ro", "title": "1,2 tỷ cho sáu tháng, gần nửa dồn vào ==trải nghiệm==", "source": "Số liệu giả định để minh họa", "grid": [
-      {"h": 2.9, "cols": [
-        {"w": 7.6, "heading": "Ngân sách theo hạng mục", "layout": "table", "headers": ["Giai đoạn", "Hạng mục", "KPI", "Ngân sách"], "widths": [1.2, 2.6, 2.2, 1.1], "rows": [["Gợi mở", "Sản xuất phim, quảng cáo TikTok", "2 triệu lượt xem", "230 triệu"], ["Gợi mở", "5 KOC học tập", "30.000 lượt quét", "120 triệu"], ["Trải nghiệm", "Sự kiện 6 trường, vật phẩm", "6.000 người tham gia", "320 triệu"], ["Trải nghiệm", "Tặng ly phiên đầu", "12.000 phiên", "220 triệu"], ["Duy trì", "Thẻ 10 giờ, nhắc lịch Zalo", "45% quay lại", "210 triệu"], ["Dự phòng", "Phát sinh, tối ưu", "—", "100 triệu"]]},
-        {"w": 4.4, "heading": "Tỷ trọng", "layout": "chart", "chart": {"type": "doughnut", "categories": ["Gợi mở", "Trải nghiệm", "Duy trì", "Dự phòng"], "series": [{"name": "Ngân sách", "values": [350, 540, 210, 100]}]}}]},
-      {"h": 2.1, "cols": [
-        {"w": 8.2, "heading": "Rủi ro chính và cách xử lý", "layout": "risk", "risks": [{"risk": "Đặt rồi không đến", "cause": "Trả trước ít, dễ quên", "l": 4, "i": 4, "action": "Nhắc trước 30 phút, mở lại ghế sau 10 phút"}, {"risk": "Quán vẫn ồn", "cause": "Khách thường ngồi chung khu", "l": 3, "i": 4, "action": "Tách khu bằng kệ gỗ, quy ước âm lượng"}, {"risk": "Khách cũ khó chịu", "cause": "Mất chỗ quen", "l": 2, "i": 3, "action": "Chỉ dành 40% ghế cho Giờ Yên"}]},
-        {"w": 3.8, "heading": "Điều kiện để mở rộng", "hot": true, "text": ["Lấp ghế 14–17h đạt **60%** hai tháng liền", "Quay lại trong 30 ngày đạt **45%**", "Điểm hài lòng khách cũ không giảm"]}]}]},
-
-    {"layout": "closing", "title": "Một giờ này là ==của bạn==", "subtitle": "Cảm ơn ban giám khảo đã lắng nghe.", "team": "Team Ví Dụ", "image_label": "lặp lại ảnh bìa"}
-  ]
+ "title": "Trạm Mộc: đề xuất chiến dịch (ví dụ minh họa)",
+ "author": "Team Ví Dụ",
+ "style": "editorial",
+ "brand": "A3243B",
+ "accent": "F5A524",
+ "sections": [
+  "Tổng quan",
+  "Thị trường",
+  "Khách hàng",
+  "Chiến lược",
+  "Triển khai",
+  "Hiệu quả"
+ ],
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Vòng 2 · Marketing proposal",
+   "title": "Trạm Mộc: cà phê cho ==lúc cần yên==",
+   "subtitle": "Doanh nghiệp và mọi số liệu trong bộ này là giả định, chỉ để minh họa bố cục.",
+   "team": "Team Ví Dụ",
+   "image": "img/c_cafe.png",
+   "cutout": true
+  },
+  {
+   "layout": "grid",
+   "section": "Tổng quan",
+   "kicker": "Executive summary",
+   "title": "Bán ==một giờ yên tĩnh==, không bán thêm một ly cà phê",
+   "grid": [
+    {
+     "h": 2.5,
+     "cols": [
+      {
+       "w": 7.2,
+       "layout": "splash",
+       "idea": "Giờ Yên",
+       "message": "“Một giờ này là ==của bạn==.”",
+       "tags": [
+        "Đặt ghế 60 phút",
+        "Không nhạc",
+        "Kèm một ly"
+       ],
+       "image": "img/c_cafe.png",
+       "cutout": true
+      },
+      {
+       "w": 4.8,
+       "heading": "Mục tiêu sau 6 tháng",
+       "layout": "stats",
+       "stats": [
+        {
+         "value": "60%",
+         "label": "ghế 14–17h được lấp",
+         "note": "hiện tại 38%"
+        },
+        {
+         "value": "+18%",
+         "label": "doanh thu mỗi quán",
+         "note": "so với cùng kỳ",
+         "hot": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "h": 1.6,
+     "cols": [
+      {
+       "w": 1,
+       "heading": "Lập luận",
+       "layout": "numbered",
+       "items": [
+        {
+         "title": "Ghế trống buổi chiều",
+         "text": "900 ghế trống mỗi chiều trên 24 quán, giảm giá thì lỗ."
+        },
+        {
+         "title": "Sinh viên thiếu chỗ",
+         "text": "Thư viện kín từ 13h30, phòng tự học quá đắt."
+        },
+        {
+         "title": "Bán quyền ngồi lại",
+         "text": "45.000đ cho một giờ chắc chắn có ghế và ổ cắm."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "h": 1.25,
+     "cols": [
+      {
+       "w": 1,
+       "heading": "Ba giai đoạn · 1,2 tỷ",
+       "layout": "flow",
+       "steps": [
+        {
+         "title": "Gợi mở · T1–T2",
+         "text": "Phim ngắn “Có lỗi”. **350 triệu**"
+        },
+        {
+         "title": "Trải nghiệm · T3–T4",
+         "text": "Tuần Yên tại 6 trường. **540 triệu**"
+        },
+        {
+         "title": "Duy trì · T5–T6",
+         "text": "Thẻ 10 giờ. **210 triệu**"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Thị trường",
+   "kicker": "Market gap",
+   "title": "Ghế trống dồn vào ==14–17h==, đúng lúc sinh viên thiếu chỗ học",
+   "source": "Số liệu giả định để minh họa",
+   "takeaway": "Khoảng trống: giá vừa, ==cam kết yên tĩnh==, đặt được chỗ trước",
+   "grid": [
+    {
+     "h": 2.4,
+     "cols": [
+      {
+       "w": 5,
+       "heading": "Tỷ lệ lấp ghế theo khung giờ",
+       "layout": "chart",
+       "chart": {
+        "type": "column",
+        "categories": [
+         "7–9h",
+         "9–11h",
+         "11–14h",
+         "14–17h",
+         "17–20h"
+        ],
+        "series": [
+         {
+          "name": "Lấp ghế",
+          "values": [
+           0.86,
+           0.64,
+           0.71,
+           0.38,
+           0.69
+          ]
+         }
+        ],
+        "highlight": 3,
+        "format": "0%"
+       }
+      },
+      {
+       "w": 4,
+       "heading": "Bản đồ định vị",
+       "layout": "map",
+       "axes": {
+        "left": "Ồn",
+        "right": "Yên tĩnh",
+        "top": "Giá cao",
+        "bottom": "Giá thấp"
+       },
+       "items": [
+        {
+         "name": "Chuỗi lớn",
+         "x": 24,
+         "y": 74
+        },
+        {
+         "name": "Vỉa hè",
+         "x": 18,
+         "y": 20
+        },
+        {
+         "name": "Phòng tự học",
+         "x": 78,
+         "y": 82
+        },
+        {
+         "name": "Thư viện",
+         "x": 84,
+         "y": 12
+        },
+        {
+         "name": "Trạm Mộc",
+         "x": 64,
+         "y": 36,
+         "hot": true
+        }
+       ]
+      },
+      {
+       "w": 3,
+       "heading": "Sinh viên nói",
+       "layout": "bubbles",
+       "quotes": [
+        "Tới nơi thì hết chỗ",
+        "Ngồi lâu thấy kỳ",
+        "Quán gì mà ồn dữ"
+       ]
+      }
+     ]
+    },
+    {
+     "h": 2,
+     "cols": [
+      {
+       "w": 8,
+       "heading": "Bốn lựa chọn của sinh viên",
+       "layout": "table",
+       "headers": [
+        "Tiêu chí",
+        "Chuỗi lớn",
+        "Phòng tự học",
+        "Thư viện",
+        "Trạm Mộc"
+       ],
+       "highlight_col": 4,
+       "rows": [
+        [
+         "Đặt ghế trước",
+         "Không",
+         "Có",
+         "Không",
+         "**Có**"
+        ],
+        [
+         "Độ ồn",
+         "Cao",
+         "Rất thấp",
+         "Thấp",
+         "**Thấp**"
+        ],
+        [
+         "Giá một giờ",
+         "55.000đ",
+         "60.000đ",
+         "Miễn phí",
+         "**45.000đ**"
+        ]
+       ]
+      },
+      {
+       "w": 4,
+       "heading": "Quy mô",
+       "layout": "stats",
+       "stats": [
+        {
+         "value": "126.000",
+         "label": "sinh viên trong bán kính 1 km"
+        },
+        {
+         "value": "3,2 lần",
+         "label": "học ngoài nhà mỗi tuần",
+         "hot": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Khách hàng",
+   "kicker": "Target audience",
+   "title": "Người cần yên: học nhiều, ở trọ, ==ngại ngồi lâu==",
+   "source": "Khảo sát giả định, n = 50",
+   "grid": [
+    {
+     "h": 3.2,
+     "cols": [
+      {
+       "w": 8.4,
+       "layout": "hero",
+       "name": "Minh, 21 tuổi · Năm 3",
+       "image": "img/c_student.png",
+       "cutout": true,
+       "left": [
+        {
+         "title": "Hành vi",
+         "text": "Học theo phiên 50–60 phút, đi một mình hoặc hai người"
+        },
+        {
+         "title": "Động lực",
+         "text": "Xong việc trước khi về trọ ghép"
+        }
+       ],
+       "right": [
+        {
+         "title": "Rào cản",
+         "text": "Sợ hết chỗ, sợ nhân viên để ý"
+        },
+        {
+         "title": "Điểm chạm",
+         "text": "Nhóm lớp trên Zalo, TikTok học tập"
+        }
+       ]
+      },
+      {
+       "w": 3.6,
+       "stack": [
+        {
+         "w": 1,
+         "heading": "Vì sao rời quán sớm",
+         "layout": "chart",
+         "h": 1.25,
+         "chart": {
+          "type": "bar",
+          "categories": [
+           "Ngại ngồi lâu",
+           "Quán ồn",
+           "Hết ổ cắm"
+          ],
+          "series": [
+           {
+            "name": "%",
+            "values": [
+             0.62,
+             0.48,
+             0.31
+            ]
+           }
+          ],
+          "highlight": 0,
+          "format": "0%"
+         }
+        },
+        {
+         "w": 1,
+         "heading": "Nghe được",
+         "layout": "bubbles",
+         "h": 1,
+         "quotes": [
+          "Mua một ly ngồi ba tiếng, thấy có lỗi"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "h": 2.3,
+     "cols": [
+      {
+       "w": 1,
+       "heading": "Một buổi chiều đi học",
+       "layout": "journey",
+       "stages": [
+        "Tìm quán",
+        "Tới nơi",
+        "Gọi nước",
+        "Ngồi học",
+        "Ra về"
+       ],
+       "rows": [
+        {
+         "label": "Cơ hội",
+         "hot": true,
+         "cells": [
+          "Xem ghế trống",
+          "Giữ chỗ sẵn",
+          "Trả trước",
+          "Thẻ gỗ trên bàn",
+          "Nhắc lịch lần sau"
+         ]
+        }
+       ],
+       "mood": [
+        3,
+        1,
+        3,
+        2,
+        3
+       ],
+       "mood_notes": [
+        "Phân vân",
+        "Hết chỗ",
+        "Ổn",
+        "Thấy kỳ",
+        "Tiếc"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Chiến lược",
+   "kicker": "Core insight",
+   "title": "Vấn đề nằm ở ==cảm giác có lỗi==, không phải ở giá",
+   "dark": true,
+   "grid": [
+    {
+     "h": 3,
+     "cols": [
+      {
+       "w": 1,
+       "heading": "Từ sự thật tới insight",
+       "layout": "ladder",
+       "rows": [
+        {
+         "label": "Ngành",
+         "text": "Quán bán đồ uống, còn chỗ ngồi chỉ được xem là quà tặng kèm"
+        },
+        {
+         "label": "Người dùng",
+         "text": "Cần chỗ ngồi hơn ly nước, nhưng chưa có cách nào mua riêng"
+        },
+        {
+         "label": "Thương hiệu",
+         "text": "Ghế rộng, đèn ấm và nhiều chỗ trống vào buổi chiều"
+        }
+       ],
+       "insight": "“Tôi sẵn sàng trả tiền để được ngồi yên. Tôi chỉ cần ai đó cho tôi ==quyền ngồi lại==.”",
+       "image": "img/c_student.png",
+       "cutout": true
+      }
+     ]
+    },
+    {
+     "h": 2.2,
+     "cols": [
+      {
+       "w": 6.6,
+       "heading": "Thay đổi mong muốn",
+       "layout": "compare",
+       "left": {
+        "title": "Hiện tại",
+        "text": [
+         "Ngồi dè chừng",
+         "Không biết còn chỗ hay không",
+         "Quán vắng buổi chiều"
+        ]
+       },
+       "right": {
+        "title": "Mong muốn",
+        "text": [
+         "Ngồi thoải mái trọn một giờ",
+         "Biết chắc có ghế và ổ cắm",
+         "Chiều thành giờ đông thứ hai"
+        ]
+       }
+      },
+      {
+       "w": 5.4,
+       "heading": "Ba lời hứa của Giờ Yên",
+       "layout": "numbered",
+       "items": [
+        {
+         "title": "Có ghế",
+         "text": "Hết chỗ thì hoàn tiền"
+        },
+        {
+         "title": "Có yên",
+         "text": "Dưới 55 dB, không nhạc"
+        },
+        {
+         "title": "Không giục",
+         "text": "Thẻ gỗ báo đừng làm phiền"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Triển khai",
+   "kicker": "Deployment plan",
+   "title": "Ba giai đoạn đi từ tò mò tới ==thói quen==",
+   "dark": true,
+   "grid": [
+    {
+     "h": 3,
+     "cols": [
+      {
+       "layout": "phases",
+       "phases": [
+        {
+         "name": "Gợi mở",
+         "time": "Tháng 1–2"
+        },
+        {
+         "name": "Trải nghiệm",
+         "time": "Tháng 3–4"
+        },
+        {
+         "name": "Duy trì",
+         "time": "Tháng 5–6"
+        }
+       ],
+       "rows": [
+        {
+         "label": "Key hook",
+         "hot": true,
+         "cells": [
+          "Phim ngắn “Có lỗi”",
+          "Tuần Yên mùa thi",
+          "Thẻ 10 giờ"
+         ]
+        },
+        {
+         "label": "Hỗ trợ",
+         "cells": [
+          [
+           "5 KOC học tập kể chuyện ngồi quán",
+           "Mã QR ở ký túc xá"
+          ],
+          [
+           "Ghép cặp bạn học qua Zalo",
+           "Sự kiện tại 6 trường"
+          ],
+          [
+           "Nhắc lịch trước giờ học quen",
+           "Bảng giờ tích lũy theo lớp"
+          ]
+         ]
+        },
+        {
+         "label": "KPI",
+         "cells": [
+          "2 triệu lượt xem",
+          "12.000 phiên đầu",
+          "45% quay lại trong 30 ngày"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "h": 2.4,
+     "cols": [
+      {
+       "w": 3.2,
+       "heading": "Phim “Có lỗi”",
+       "layout": "tactic",
+       "split": 0.5,
+       "blocks": [
+        {
+         "label": "Ý tưởng",
+         "text": "Gọi ly thứ ba chỉ để được ngồi tiếp"
+        }
+       ],
+       "mockups": [
+        {
+         "image": "img/s_film.png",
+         "frame": "phone"
+        }
+       ]
+      },
+      {
+       "w": 3.2,
+       "heading": "Đặt ghế trên Zalo",
+       "layout": "tactic",
+       "split": 0.5,
+       "blocks": [
+        {
+         "label": "Cơ chế",
+         "text": "Chọn ghế, trả trước, dưới 30 giây"
+        }
+       ],
+       "mockups": [
+        {
+         "image": "img/s_seat.png",
+         "frame": "phone"
+        }
+       ]
+      },
+      {
+       "w": 5.6,
+       "heading": "Lịch thực hiện",
+       "layout": "gantt",
+       "periods": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+       ],
+       "tasks": [
+        {
+         "name": "Phim, KOC",
+         "start": 0,
+         "end": 1,
+         "group": "a"
+        },
+        {
+         "name": "Tuần Yên",
+         "start": 2,
+         "end": 3,
+         "group": "b"
+        },
+        {
+         "name": "Thẻ 10 giờ",
+         "start": 4,
+         "end": 5,
+         "group": "c"
+        },
+        {
+         "name": "Đo lường",
+         "start": 1,
+         "end": 5,
+         "group": "d"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid",
+   "section": "Hiệu quả",
+   "kicker": "KPI & budget",
+   "title": "1,2 tỷ cho sáu tháng, gần nửa dồn vào ==trải nghiệm==",
+   "source": "Số liệu giả định để minh họa",
+   "grid": [
+    {
+     "h": 2.7,
+     "cols": [
+      {
+       "w": 7.6,
+       "heading": "Ngân sách theo hạng mục",
+       "layout": "table",
+       "headers": [
+        "Giai đoạn",
+        "Hạng mục",
+        "KPI",
+        "Triệu đồng"
+       ],
+       "widths": [
+        1.2,
+        2.5,
+        2.1,
+        1
+       ],
+       "rows": [
+        [
+         "Gợi mở",
+         "Phim, quảng cáo, 5 KOC",
+         "2 triệu lượt xem",
+         "350"
+        ],
+        [
+         "Trải nghiệm",
+         "Sự kiện 6 trường, tặng ly",
+         "12.000 phiên đầu",
+         "540"
+        ],
+        [
+         "Duy trì",
+         "Thẻ 10 giờ, nhắc lịch Zalo",
+         "45% quay lại",
+         "210"
+        ],
+        [
+         "Dự phòng",
+         "Phát sinh, tối ưu",
+         "—",
+         "100"
+        ]
+       ]
+      },
+      {
+       "w": 4.4,
+       "heading": "Tỷ trọng",
+       "layout": "chart",
+       "chart": {
+        "type": "doughnut",
+        "categories": [
+         "Gợi mở",
+         "Trải nghiệm",
+         "Duy trì",
+         "Dự phòng"
+        ],
+        "series": [
+         {
+          "name": "Triệu",
+          "values": [
+           350,
+           540,
+           210,
+           100
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": 2.1,
+     "cols": [
+      {
+       "w": 7.6,
+       "heading": "Rủi ro chính",
+       "layout": "risk",
+       "risks": [
+        {
+         "risk": "Đặt rồi không đến",
+         "cause": "Trả trước ít, dễ quên",
+         "l": 4,
+         "i": 4,
+         "action": "Nhắc trước 30 phút, mở lại ghế sau 10 phút"
+        },
+        {
+         "risk": "Quán vẫn ồn",
+         "cause": "Khách ngồi chung khu",
+         "l": 3,
+         "i": 4,
+         "action": "Tách khu bằng kệ gỗ"
+        }
+       ]
+      },
+      {
+       "w": 4.4,
+       "heading": "Điều kiện để mở rộng",
+       "text": [
+        "Lấp ghế 14–17h đạt **60%** hai tháng liền",
+        "Quay lại trong 30 ngày đạt **45%**",
+        "Khách cũ không phàn nàn thêm"
+       ],
+       "hot": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "closing",
+   "title": "Một giờ này là ==của bạn==",
+   "subtitle": "Cảm ơn ban giám khảo đã lắng nghe.",
+   "team": "Team Ví Dụ",
+   "image": "img/c_cafe.png",
+   "cutout": true
+  }
+ ]
 }
