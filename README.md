@@ -1,8 +1,10 @@
 # case-slide-design
 
-Skill cho Claude: đưa nội dung giải case có sẵn, nhận lại bộ slide `.pptx` sửa được trong PowerPoint. Mặc định làm slide đặc nội dung, 3–5 khối mỗi slide, hợp với giới hạn 10–15 slide của vòng nộp bài.
+Skill cho Claude: đưa nội dung giải case có sẵn, nhận lại bộ slide `.pptx` sửa được trong PowerPoint. Có bố cục riêng cho case marketing, logistics, ESG, chiến lược, tài chính. Đề không giới hạn thì mỗi slide một ý; đề giới hạn thì tự gộp bằng `--limit`.
 
-![Năm kiểu: tabs, editorial, neon, brand, header](skills/case-slide-design/examples/styles.jpg)
+![Case logistics và ESG, bản đầy đủ và bản gộp](skills/case-slide-design/examples/cases.jpg)
+
+Các kiểu còn lại: [styles.jpg](skills/case-slide-design/examples/styles.jpg)
 
 ## Cài
 
@@ -33,16 +35,18 @@ Tự chạy không cần Claude:
 
 ```
 cd skills/case-slide-design
-python scripts/build_deck.py examples/demo.json demo.pptx
-python scripts/qa_deck.py demo.pptx --out qa
+python scripts/build_deck.py examples/case-logistics.json logistics.pptx
+python scripts/build_deck.py examples/case-logistics.json logistics-8.pptx --limit 8
+python scripts/qa_deck.py logistics-8.pptx --out qa
 ```
 
 ## Có gì
 
 - `SKILL.md`: quy trình, cách chọn kiểu, cách phân việc cho model rẻ hơn
 - `references/design-rules.md`: quy tắc thiết kế, nội dung nào dùng layout nào
+- `references/case-types.md`: mạch bài và bố cục theo loại case
 - `references/spec.md`: cấu trúc file nội dung
 - `scripts/`: `build_deck.py` dựng slide, `qa_deck.py` soát lỗi và xuất ảnh
-- `examples/`: một deck mẫu 10 slide và hai deck trưng layout; thương hiệu và số liệu đều là giả định
+- `examples/`: ba deck mẫu (marketing, logistics, ESG) và hai deck trưng layout; thương hiệu và số liệu đều là giả định
 
 Repo không chứa slide của các đội khác hay tài liệu cá nhân.

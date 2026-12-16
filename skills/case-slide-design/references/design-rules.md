@@ -1,10 +1,16 @@
 # Quy tắc thiết kế slide giải case
 
-Rút ra từ hai nguồn, xem tháng 12/2026:
-- Slide đăng công khai trên LinkedIn của các đội dự thi năm 2025: 2 deck xem gần trọn bộ (quán quân đề Closeup, CMO Think & Action; á quân Marketing Challengers) và 5 deck chỉ xem được 1–8 slide.
-- Ba bộ slide của chủ repo: một case sản phẩm số, một đề tài kinh doanh quốc tế, một bài nghiên cứu chính sách thương mại.
+Nguồn chính là deck thi case đăng công khai trên LinkedIn, xem tháng 12/2026:
 
-Mẫu nhỏ, nên coi đây là kinh nghiệm quan sát, không phải thống kê.
+| Loại | Deck đã xem | Mức xem |
+|---|---|---|
+| Marketing | Closeup (quán quân CMO Think & Action), LG AI (á quân Marketing Challengers), đồng phục Giabaco (quán quân Marketing Journey) | gần trọn bộ, 20–26 slide |
+| Marketing | GrabFood (quán quân Grab The Beyond), Colgate (quán quân H4TF Retail), Liberty, văn hóa Gen Z | 3–8 slide |
+| Vận hành, logistics | kế hoạch mua hàng ô tô (LogiChain top 40), chuỗi cung ứng ghế máy bay Boeing, phân tích vận hành RMIT | 10, 28 và 1 slide |
+| ESG | xử lý rác và tín chỉ carbon (TBS), FMCG bền vững (NBCC), Aramco | 14–18 slide |
+| Chiến lược, tài chính | Thales và Rheinmetall | 18 slide |
+
+Nhóm vận hành, ESG, chiến lược tìm bằng từ khóa, không phải bài nào cũng ghi rõ giải. Ba bộ slide của chủ repo chỉ dùng để tham khảo thói quen trình bày (thanh phần tràn ngang, bảng căn giữa). Mẫu nhỏ, nên coi đây là kinh nghiệm quan sát, không phải thống kê.
 
 ## Điều các deck đạt giải hay làm
 
@@ -18,15 +24,13 @@ Mẫu nhỏ, nên coi đây là kinh nghiệm quan sát, không phải thống k
 8. **Tactic nào cũng có hình mô phỏng**: màn hình điện thoại, bài đăng, quầy trải nghiệm. Giám khảo phải hình dung được nó ngoài đời.
 9. **Người thật hoặc sản phẩm tách nền** ở bìa, persona và big idea.
 
-10. **Slide đặc nội dung nhưng có trật tự.** Deck nộp bài bị giới hạn 10–15 slide, nên mỗi slide chứa 3–6 khối xếp theo lưới, mỗi khối có nhãn riêng.
+10. **Mỗi slide một bố cục khác slide trước.** Cây, ma trận, mạng lưới, phễu, waterfall xen kẽ nhau; không dùng mãi một kiểu thẻ.
+11. **Đặc nhưng có trật tự.** Khi bị giới hạn slide, mỗi slide chứa 3–6 khối xếp theo lưới, mỗi khối có nhãn riêng.
+12. **Dải kết luận ở đáy** với deck chiến lược và ESG: một câu trả lời cho câu hỏi của slide.
 
-## Mật độ: chọn theo cách dùng
+## Mật độ
 
-| Tình huống | Cách dựng |
-|---|---|
-| Nộp file, giới hạn 10–15 slide (mặc định) | `grid`, 3–5 khối mỗi slide, chữ 9–12.5pt |
-| Thuyết trình trực tiếp, không giới hạn slide | layout đơn, một ý mỗi slide, chữ từ 14pt |
-| Vừa nộp vừa thuyết trình | `grid`, thêm vài slide `statement` và `bigidea` để đổi nhịp |
+Số khối mỗi slide đi theo giới hạn của đề, xem mục "Giới hạn slide" trong `SKILL.md`. Slide ghép dùng chữ 9–13pt, slide một ý dùng chữ từ 14pt.
 
 Cách giữ slide đặc mà vẫn đọc được:
 - Một câu kết luận ở `title` nói thay cho cả slide. Không gom được một câu thì các khối đang lạc nhau, phải chia lại.
@@ -34,25 +38,6 @@ Cách giữ slide đặc mà vẫn đọc được:
 - Đi từ trái sang phải, trên xuống dưới: dữ kiện trước, rút ra sau.
 - Trộn loại khối: một biểu đồ hoặc bảng, một cụm số lớn, một khối chữ. Không để bốn khối chữ cạnh nhau.
 - Mỗi ô chữ tối đa 3 ý, mỗi ý một dòng rưỡi.
-
-## Khung 12 slide đặc nội dung
-
-| # | Slide | Các khối nên ghép |
-|---|---|---|
-| 1 | Bìa | `cover` |
-| 2 | Tóm tắt | `rows` SCQAR + `quote` insight + `stats` mục tiêu + `flow` ba giai đoạn |
-| 3 | Thị trường | `chart` + `stats` + `text` ba điều rút ra |
-| 4 | Đối thủ, định vị | `table` có cột tô nổi + `map` + `swot` |
-| 5 | Khách hàng | `persona` + `chart` hành vi |
-| 6 | Insight | `insight` + `compare` hiện tại và mong muốn |
-| 7 | Big idea | `bigidea` |
-| 8 | Cơ chế, giải pháp | `flow` + `text` GET–TO–BY + `table` hiệu quả một đơn vị |
-| 9 | Kế hoạch | `phases` + `gantt` |
-| 10 | Tactic | hai `tactic` đặt cạnh nhau |
-| 11 | KPI, ngân sách, rủi ro | `table` + `chart` doughnut + `risk` |
-| 12 | Kết | `closing` |
-
-Đề cho 10 slide thì gộp 3 với 4, 5 với 6. Đề cho 15 thì tách mỗi tactic một slide, và tách rủi ro khỏi ngân sách.
 
 ## Lỗi gặp nhiều, phải tránh
 
@@ -94,13 +79,9 @@ Giới hạn dưới đây cho layout đứng một mình. Khi nằm trong `grid
 | Các ý ngang hàng khác | `cards` | 2–8 thẻ |
 | Chuyển phần trong deck dài | `section` | |
 
-## Mạch bài gợi ý
+## Nhịp của deck
 
-Dùng khi nội dung chưa có thứ tự rõ. Brief của đề luôn được ưu tiên.
-
-- **Marketing, IMC:** bìa → tóm tắt → bối cảnh → đối thủ → khách hàng → insight → big idea → kế hoạch giai đoạn → từng key hook → KPI và ngân sách → rủi ro → kết.
-- **Kinh doanh, sản phẩm:** bìa → tóm tắt → vấn đề → nguyên nhân gốc → giải pháp → cơ chế → kết quả tài chính → lộ trình → rủi ro → kết.
-- **Bài môn, nghiên cứu:** bìa → bối cảnh → câu hỏi → khung lý thuyết → dữ liệu và phương pháp → kết quả → hàm ý → hạn chế → kết.
+Mạch bài theo từng loại case: [case-types.md](case-types.md).
 
 Cứ 4–5 slide đặc thì chèn một slide nhẹ (`statement`, `bigidea`, hoặc ảnh lớn).
 

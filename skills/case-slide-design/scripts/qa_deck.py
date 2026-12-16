@@ -32,6 +32,7 @@ def lint(path):
             fonts |= {r.font.name for r in runs if r.font.name}
             sizes = [r.font.size.pt for r in runs if r.font.size] or [12]
             x, y, w, h = (v / E for v in (sh.left, sh.top, sh.width, sh.height))
+            if 45 < (sh.rotation if hasattr(sh, 'rotation') else 0) % 180 < 135: x, y, w, h = x + w / 2 - h / 2, y + h / 2 - w / 2, h, w   # chữ xoay dọc
             txt = next((tf.text for tf in frames if tf.text.strip()), '')[:40].replace('\n', ' ')
             if x < -.02 or y < -.02 or x + w > W + .02 or y + h > H + .02: out.append((n, 'ra ngoài slide', txt))
             if min(sizes) < 9 and .5 < y < 6.6: out.append((n, f'chữ nhỏ {min(sizes):g}pt', txt))

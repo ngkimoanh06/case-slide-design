@@ -1,14 +1,279 @@
 {
-  "title": "Các layout còn lại (ví dụ minh họa)",
-  "style": "brand",
-  "brand": "00A04A",
-  "sections": ["Phân tích", "Giải pháp"],
-  "slides": [
-    {"layout": "section", "section": "Phân tích", "title": "Thị trường đang ==đổi chỗ ngồi==", "subtitle": "Ba phát hiện dẫn tới giải pháp. Số liệu trong bộ này là giả định."},
-    {"layout": "swot", "section": "Phân tích", "kicker": "SWOT", "title": "Điểm mạnh về không gian che được ==điểm yếu về giá==", "s": ["24 cửa hàng sát trường", "Ghế gỗ rộng, đèn ấm"], "w": ["Giá cao hơn quán vỉa hè", "Chưa có kênh đặt chỗ"], "o": ["Thư viện quá tải mùa thi", "Sinh viên quen trả phí theo giờ"], "t": ["Chuỗi lớn mở cửa 24/7", "Phòng tự học giảm giá"]},
-    {"layout": "table", "section": "Phân tích", "kicker": "Đối thủ", "title": "Chỉ Trạm Mộc có đủ ==chỗ ngồi, yên tĩnh và đồ uống==", "headers": ["Tiêu chí", "Chuỗi lớn", "Phòng tự học", "Trạm Mộc"], "widths": [1.6, 2, 2, 2], "highlight_col": 3, "rows": [["Đặt ghế trước", "Không", "Có", "**Có**"], ["Độ ồn", "Cao", "Rất thấp", "**Thấp**"], ["Đồ uống", "Đa dạng", "Hầu như không", "**24 món**"], ["Giá một giờ", "55.000đ", "60.000đ", "**45.000đ**"]], "takeaway": "Khoảng trống nằm ở mức giá giữa, có cam kết yên tĩnh"},
-    {"layout": "chart", "section": "Phân tích", "kicker": "Xu hướng", "title": "Nhu cầu chỗ học tăng ==gấp đôi== vào mùa thi", "chart": {"type": "line", "categories": ["T8", "T9", "T10", "T11", "T12"], "series": [{"name": "Lượt tìm chỗ học", "values": [100, 118, 142, 185, 214]}, {"name": "Lượt tìm quán cà phê", "values": [100, 104, 101, 108, 110]}]}, "source": "Chỉ số giả định, T8 = 100"},
-    {"layout": "cards", "section": "Giải pháp", "kicker": "Sáu việc phải làm", "title": "Giải pháp gồm ==sáu phần ghép vào nhau==", "cards": [{"title": "Đặt ghế", "text": "Zalo mini app, ba chạm."}, {"title": "Khu yên", "text": "Kệ gỗ tách âm, 40% số ghế."}, {"title": "Thẻ gỗ", "text": "Báo nhân viên không làm phiền."}, {"title": "Thẻ 10 giờ", "text": "Trả trước, dùng trong 60 ngày."}, {"title": "Đội trường", "text": "Một đại sứ ở mỗi trường."}, {"title": "Bảng đo", "text": "Theo dõi ghế lấp theo giờ."}]},
-    {"layout": "statement", "black": true, "title": "==900 ghế trống== mỗi chiều", "subtitle": "Một con số, một slide."}
-  ]
+ "title": "Các layout còn lại (ví dụ minh họa)",
+ "style": "brand",
+ "brand": "00A04A",
+ "sections": [
+  "Phân tích",
+  "Khách hàng",
+  "Giải pháp"
+ ],
+ "slides": [
+  {
+   "layout": "section",
+   "section": "Phân tích",
+   "title": "Thị trường đang ==đổi chỗ ngồi==",
+   "subtitle": "Ba phát hiện dẫn tới giải pháp. Số liệu trong bộ này là giả định."
+  },
+  {
+   "layout": "swot",
+   "section": "Phân tích",
+   "kicker": "SWOT",
+   "title": "Điểm mạnh về không gian che được ==điểm yếu về giá==",
+   "s": [
+    "24 cửa hàng sát trường",
+    "Ghế gỗ rộng, đèn ấm"
+   ],
+   "w": [
+    "Giá cao hơn quán vỉa hè",
+    "Chưa có kênh đặt chỗ"
+   ],
+   "o": [
+    "Thư viện quá tải mùa thi",
+    "Sinh viên quen trả phí theo giờ"
+   ],
+   "t": [
+    "Chuỗi lớn mở cửa 24/7",
+    "Phòng tự học giảm giá"
+   ]
+  },
+  {
+   "layout": "table",
+   "section": "Phân tích",
+   "kicker": "Đối thủ",
+   "title": "Chỉ Trạm Mộc có đủ ==chỗ ngồi, yên tĩnh và đồ uống==",
+   "headers": [
+    "Tiêu chí",
+    "Chuỗi lớn",
+    "Phòng tự học",
+    "Trạm Mộc"
+   ],
+   "widths": [
+    1.6,
+    2,
+    2,
+    2
+   ],
+   "highlight_col": 3,
+   "rows": [
+    [
+     "Đặt ghế trước",
+     "Không",
+     "Có",
+     "**Có**"
+    ],
+    [
+     "Độ ồn",
+     "Cao",
+     "Rất thấp",
+     "**Thấp**"
+    ],
+    [
+     "Đồ uống",
+     "Đa dạng",
+     "Hầu như không",
+     "**24 món**"
+    ],
+    [
+     "Giá một giờ",
+     "55.000đ",
+     "60.000đ",
+     "**45.000đ**"
+    ]
+   ],
+   "takeaway": "Khoảng trống nằm ở mức giá giữa, có cam kết yên tĩnh"
+  },
+  {
+   "layout": "chart",
+   "section": "Phân tích",
+   "kicker": "Xu hướng",
+   "title": "Nhu cầu chỗ học tăng ==gấp đôi== vào mùa thi",
+   "chart": {
+    "type": "line",
+    "categories": [
+     "T8",
+     "T9",
+     "T10",
+     "T11",
+     "T12"
+    ],
+    "series": [
+     {
+      "name": "Lượt tìm chỗ học",
+      "values": [
+       100,
+       118,
+       142,
+       185,
+       214
+      ]
+     },
+     {
+      "name": "Lượt tìm quán cà phê",
+      "values": [
+       100,
+       104,
+       101,
+       108,
+       110
+      ]
+     }
+    ]
+   },
+   "source": "Chỉ số giả định, T8 = 100"
+  },
+  {
+   "layout": "hero",
+   "section": "Khách hàng",
+   "kicker": "Chân dung",
+   "title": "Người lên kèo: ==quyết cho cả nhóm==, mệt vì chốt món",
+   "image_label": "người mẫu tách nền",
+   "name": "Người lên kèo",
+   "left": [
+    {
+     "title": "Nhân khẩu",
+     "text": "18–24 tuổi, sống ở thành phố, thu nhập 4–6 triệu"
+    },
+    {
+     "title": "Tâm lý",
+     "text": "Muốn cả nhóm vui, ngại làm phiền từng người"
+    }
+   ],
+   "right": [
+    {
+     "title": "Nỗi đau",
+     "text": "Mỗi người một ý, 20 phút chưa chốt xong"
+    },
+    {
+     "title": "Mong muốn",
+     "text": "Một chạm là xong món, xong tiền"
+    }
+   ]
+  },
+  {
+   "layout": "journey",
+   "section": "Khách hàng",
+   "kicker": "Hành trình",
+   "title": "Tụt cảm xúc mạnh nhất ở bước ==chốt món và chia tiền==",
+   "stages": [
+    "Rủ nhau",
+    "Chọn quán",
+    "Chốt món",
+    "Chờ giao",
+    "Chia tiền"
+   ],
+   "rows": [
+    {
+     "label": "Hành động",
+     "cells": [
+      "Nhắn nhóm chat",
+      "Gửi 5–6 link quán",
+      "Hỏi từng người",
+      "Theo dõi tài xế",
+      "Nhắn đòi từng người"
+     ]
+    },
+    {
+     "label": "Điểm chạm",
+     "cells": [
+      "Zalo, Messenger",
+      "App giao đồ ăn",
+      "Nhóm chat",
+      "App giao đồ ăn",
+      "Ngân hàng"
+     ]
+    },
+    {
+     "label": "Cơ hội",
+     "hot": true,
+     "cells": [
+      "Link mời nhóm",
+      "Gợi ý theo lịch sử",
+      "Giỏ chung",
+      "Báo cả nhóm",
+      "Tự chia tiền"
+     ]
+    }
+   ],
+   "mood": [
+    4,
+    3,
+    1,
+    3,
+    2
+   ],
+   "mood_notes": [
+    "Háo hức",
+    "Phân vân",
+    "Mệt mỏi",
+    "Sốt ruột",
+    "Ngại ngùng"
+   ]
+  },
+  {
+   "layout": "funnel",
+   "section": "Giải pháp",
+   "kicker": "Phễu mục tiêu",
+   "title": "Cần 1,2 triệu lượt thấy để có ==18.000 nhóm đặt đơn==",
+   "stages": [
+    {
+     "name": "Thấy",
+     "value": "1,2 triệu",
+     "text": "TikTok và màn hình ở 6 trường"
+    },
+    {
+     "name": "Bấm link mời",
+     "value": "140.000",
+     "text": "Tỷ lệ bấm 11,7%, nhờ link đến từ bạn bè"
+    },
+    {
+     "name": "Tạo giỏ chung",
+     "value": "42.000",
+     "text": "30% người bấm tạo giỏ trong lần đầu"
+    },
+    {
+     "name": "Đặt đơn nhóm",
+     "value": "18.000",
+     "text": "43% giỏ chung thành đơn"
+    }
+   ]
+  },
+  {
+   "layout": "cards",
+   "section": "Giải pháp",
+   "kicker": "Sáu việc phải làm",
+   "title": "Giải pháp gồm ==sáu phần ghép vào nhau==",
+   "cards": [
+    {
+     "title": "Đặt ghế",
+     "text": "Zalo mini app, ba chạm."
+    },
+    {
+     "title": "Khu yên",
+     "text": "Kệ gỗ tách âm, 40% số ghế."
+    },
+    {
+     "title": "Thẻ gỗ",
+     "text": "Báo nhân viên không làm phiền."
+    },
+    {
+     "title": "Thẻ 10 giờ",
+     "text": "Trả trước, dùng trong 60 ngày."
+    },
+    {
+     "title": "Đội trường",
+     "text": "Một đại sứ ở mỗi trường."
+    },
+    {
+     "title": "Bảng đo",
+     "text": "Theo dõi ghế lấp theo giờ."
+    }
+   ]
+  },
+  {
+   "layout": "statement",
+   "black": true,
+   "title": "==900 ghế trống== mỗi chiều",
+   "subtitle": "Một con số, một slide."
+  }
+ ]
 }

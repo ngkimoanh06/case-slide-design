@@ -14,12 +14,15 @@
 
 | Trường chung | Ý nghĩa |
 |---|---|
-| `style` | `tabs`, `editorial`, `neon`, `brand`, `header` |
+| `style` | `consulting`, `earth`, `tabs`, `editorial`, `neon`, `brand`, `header` |
 | `brand`, `accent` | mã màu hex: màu chủ đạo, màu nhấn |
 | `palette` | 3–4 màu cho các khối của kiểu `neon` (tùy chọn) |
 | `sections` | tên các phần trên thanh tràn hết bề ngang ở mép trên mỗi slide, nên có 3–6 phần, tên ngắn. Bỏ trống thì lấy từ `section` của các slide |
 | `head`, `body`, `script` | đổi font. Font phải có dấu tiếng Việt |
-| `nav`, `page_numbers` | `false` để tắt |
+| `nav` | `top`, `bottom` hoặc `false`. Bỏ trống thì theo kiểu: `neon`, `consulting`, `earth` ở dưới, còn lại ở trên |
+| `heading_style` | nhãn khối trong `grid`: `bar` (dải màu hết bề ngang), `chip` (nhãn tròn và đường kẻ), `plain` (chữ và gạch chân). Ghi được cho từng khối |
+| `limit` | số slide tối đa, giống `--limit` |
+| `page_numbers` | `false` để tắt |
 
 Chữ: `**đậm**`, `==nhấn màu==`, `\n` xuống dòng, `~` giữa hai chữ để giữ chúng trên cùng một dòng (`Tuần~Yên`). Trường `text` nhận chuỗi, hoặc danh sách `["ý 1", "ý 2"]` để thành gạch đầu dòng.
 
@@ -27,7 +30,7 @@ Chữ: `**đậm**`, `==nhấn màu==`, `\n` xuống dòng, `~` giữa hai chữ
 
 ## Trường dùng cho mọi slide nội dung
 
-`section`, `kicker` (nhãn ngắn), `title` (câu kết luận), `takeaway` (dải kết luận dưới đáy), `source` (nguồn), `notes` (lời nói), `dark: true` (nền tối).
+`section`, `kicker` (nhãn ngắn), `title` (câu kết luận), `takeaway` (dải kết luận dưới đáy), `source` (nguồn), `notes` (lời nói), `dark: true` (nền tối), `group_title` (câu kết luận chung khi bị gộp), `group_kicker`, `keep: true` (không gộp, không bỏ).
 
 Riêng kiểu `editorial`, `kicker` hiện thành tiêu đề hai cỡ: từ đầu nhỏ, phần sau lớn. Nên viết 2–3 từ, ví dụ "Executive summary". Kiểu `neon` không hiện `kicker`.
 
@@ -46,7 +49,7 @@ Riêng kiểu `editorial`, `kicker` hiện thành tiêu đề hai cỡ: từ đ�
 
 - `grid` là các hàng, `h` là tỉ lệ chiều cao. `cols` là các cột, `w` là tỉ lệ bề ngang. `stack` xếp chồng nhiều khối trong một cột.
 - Mỗi khối nhận đúng các trường của layout tương ứng ở bảng dưới, thêm `heading` (nhãn khối) và `size` (cỡ chữ lớn nhất, mặc định 12.5).
-- Layout ghép được: `rows`, `stats`, `cards`, `chart`, `table`, `map`, `swot`, `persona`, `insight`, `compare`, `flow`, `phases`, `gantt`, `tactic`, `budget`, `risk`.
+- Layout ghép được: `rows`, `stats`, `cards`, `chart`, `table`, `map`, `swot`, `persona`, `insight`, `compare`, `flow`, `phases`, `gantt`, `tactic`, `budget`, `risk`, `matrix`, `score`, `tree`, `network`, `waterfall`, `journey`, `timeline`, `pillars`, `targets`, `cycle`, `funnel`, `numbered`, `hero`.
 - Khối chỉ có trong grid: chữ `{"heading", "text", "hot": true}`, câu lớn `{"layout": "quote", "text"}`, ảnh `{"image" hoặc "image_label", "frame"}`.
 - `source` và `takeaway` ghi ở slide, không ghi trong khối.
 - Chỗ cần tối thiểu, theo chiều cao vùng nội dung: `chart`, `table`, `flow`, `insight` khoảng 40%; `persona`, `phases` khoảng 55%; `tactic` cả chiều cao.
@@ -76,10 +79,31 @@ Riêng kiểu `editorial`, `kicker` hiện thành tiêu đề hai cỡ: từ đ�
 | `budget` | `kpis: [{value, label}]`, `headers`, `rows`, `total`, `widths`, `align`, `chart` |
 | `risk` | `risks: [{risk, cause, l, i, action}]`, `l` và `i` từ 1 đến 5. Tự tính điểm, xếp thứ tự và tô màu |
 
+### Layout cho chiến lược, vận hành, ESG
+
+| layout | Trường riêng |
+|---|---|
+| `matrix` | `axes: {x, y}`, `quads`: 4 ô `{title, text, hot}` theo thứ tự trên-trái, trên-phải, dưới-trái, dưới-phải |
+| `score` | `criteria: [{name, weight}]`, `options: [{name, scores: [0–4], hot}]`. Tự tính điểm tổng trên 100, vẽ vòng Harvey |
+| `tree` | `root`, `branches: [{name, hot, children: ["..." hoặc {name, hot}]}]` |
+| `network` | `tiers: [{name, nodes: [{name, note, hot}]}]`, `links: [["từ", "đến", "nhãn"]]` (bỏ trống thì nối hết) |
+| `waterfall` | `steps: [{name, value}, {name, value: null, total: true}]`, `lower_is_better`, `format` (kiểu Python, ví dụ `{:.1f}`) |
+| `journey` | `stages`, `rows: [{label, cells, hot}]`, `mood: [1–5]`, `mood_notes`, `mood_label` |
+| `timeline` | `events: [{time, title, text, hot}]`, trên 4 mốc thì tự xếp so le |
+| `pillars` | `pillars: [{letter, title, text, kpi, kpi_label, color}]`, `base` (dải nền móng) |
+| `targets` | `rows: [{name, base, target, unit, note}]`, `base_label`, `target_label` |
+| `cycle` | `center`, `steps: [{title, text}]` (3–6 bước) |
+| `funnel` | `stages: [{name, value, text}]` |
+| `numbered` | `items: [{title, text}]` |
+| `hero` | `image` hoặc `image_label`, `name`, `left`, `right`: `[{title, text}]` |
+
+`matrix`, `score`, `tree`, `network`, `waterfall`, `targets`, `cycle` nhận thêm `points`: cột "rút ra" bên phải.
+
 `frame`: `phone`, `browser`, hoặc bỏ trống.
 
 `chart`: `{type, title, categories, series: [{name, values}], highlight, format}`
 - `type`: `column`, `bar`, `stacked`, `line`, `doughnut`
+- `posneg: true`: cột dương xanh, cột âm đỏ (dòng tiền, chênh lệch)
 - `highlight`: số thứ tự cột cần tô màu, đếm từ 0. Các cột khác thành xám
 - `format`: kiểu số của Excel, ví dụ `0%`, `#,##0`, `0.0"%"`
 - `doughnut` hiện phần trăm; muốn hiện số gốc thì thêm `"show_value": true`

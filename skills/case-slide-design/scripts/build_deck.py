@@ -18,12 +18,15 @@ from PIL import Image
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION, XL_TICK_LABEL_POSITION
 from pptx.enum.dml import MSO_LINE
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from case_layouts import NEED, CaseLayouts, compact  # noqa: E402
 
 W, H, M = 13.333, 7.5, 0.55
 MIN_BODY = 11  # cỡ chữ nhỏ nhất cho phép ở phần nội dung
@@ -65,6 +68,9 @@ STYLES = {
     'tabs': dict(bg='FFFFFF', ink='1E1E24', head='Montserrat', body='Montserrat', script='Dancing Script', radius=.06),
     'editorial': dict(bg='FFF9F3', ink='1F1A1C', head='Montserrat', body='Montserrat', script='Dancing Script', radius=.12),
     'neon': dict(bg='060608', ink='FFFFFF', head='Anton', body='Montserrat', script='Dancing Script', radius=.05),
+    # consulting: trắng, xanh đậm, tiêu đề câu dài căn trái (case chiến lược, tài chính, vận hành); earth: nền kem, xanh lá, cam (ESG, xã hội)
+    'consulting': dict(bg='FFFFFF', ink='1B2333', head='Montserrat', body='Montserrat', script='Dancing Script', radius=0),
+    'earth': dict(bg='F7F4E9', ink='23302A', head='Montserrat', body='Montserrat', script='Dancing Script', radius=.1),
     # brand: cả slide phủ màu thương hiệu, nhãn và số lớn màu nhấn (vàng)
     'brand': dict(bg='0B7A3B', ink='FFFFFF', head='Montserrat', body='Montserrat', script='Dancing Script', radius=.1),
     'header': dict(bg='F6FBFE', ink='17233A', head='Montserrat', body='Montserrat', script='Dancing Script', radius=.03),
@@ -78,7 +84,7 @@ def make_theme(spec):
     t = dict(STYLES[name], style=name)
     p = spec.get('brand', 'C2186B').lstrip('#').upper()
     t['primary'] = p
-    t['accent'] = spec.get('accent', {'neon': 'FF6A00', 'brand': 'FFE94A'}.get(name, 'F59E0B')).lstrip('#').upper()
+    t['accent'] = spec.get('accent', {'neon': 'FF6A00', 'brand': 'FFE94A', 'earth': 'E4572E'}.get(name, 'F59E0B')).lstrip('#').upper()
     if name == 'brand':   # nền là màu thương hiệu, đủ tối để chữ trắng đọc được; màu nhấn lên vai chính
         t['bg'] = readable(p, 'FFFFFF', 5.5)
         t['primary'] = p = t['accent']
@@ -130,7 +136,7 @@ def cw(ch, bold, font='Montserrat'):
 
 def loosen(para, size, w, bold, font):
     """Cụm bị dính mà rộng hơn cả dòng thì tách lại, nếu không PowerPoint sẽ cắt giữa một chữ."""
-    wide = lambda t: sum(cw(c, True if bold else '**' in t or '==' in t, font) for c in plain(t)) * size / 72 * 1.03 > w
+    wide = lambda t: sum(cw(c, True if bold else '**' in t or '==' in t, font) for c in plain(t)) * size / 72 * 1.06 > w
     return ' '.join(t.replace(NB, ' ') if NB in t and wide(t) else t for t in para.split(' '))
 
 
@@ -183,13 +189,13 @@ def tidy(para, size, w, bold, font):
     for n in range(1, min(6, len(words))):
         new = ' '.join(words[:-n] + [NB.join(words[-n:])])
         got = wrap(new, size, w, bold, font)
-        if len(got) > len(lines) or got[-1][1] > .97 * w: continue
+        if len(got) > len(lines) or got[-1][1] > .93 * w: continue
         a, b = plain(words[-n - 1]), plain(words[-n]).split(NB)[0].lower()
         size_ok = 2 if got[-1][1] >= .3 * w else 0
         score = size_ok + (2 if a[-1:] in ',.;:' else 0) + (1.5 if b in JOINTS else 0) - (2 if a.lower() in JOINTS else 0) - abs(got[-1][1] / w - .5)
         if min(g[1] for g in got[:-1] or got) < .45 * w: score -= 4   # đừng đẩy chữ lẻ sang dòng giữa
         if score > best[0]: best = (score, new)
-    return best[1]
+    return loosen(best[1], size, w, bold, font)
 
 
 def guard(para, size, w, bold, font):
@@ -213,7 +219,12 @@ class Big(float):
     """Cỡ chữ của số lớn và câu lớn: không bị trần cỡ chữ của khối trong grid."""
 
 
-class Deck:
+class Deck(CaseLayouts):
+    mix, readable, Big = staticmethod(mix), staticmethod(readable), Big
+
+    @staticmethod
+    def rgbc(c): return RGBColor(*rgb(c))
+
     def __init__(self, spec, base):
         self.spec, self.base, self.t = spec, base, make_theme(spec)
         self.prs = Presentation()
@@ -221,6 +232,9 @@ class Deck:
         self.warn, self.hints, self.no, self.s = [], [], 0, None
         self.sections = spec.get('sections') or list(dict.fromkeys(x['section'] for x in spec['slides'] if x.get('section')))
         self.dark, self.bgc = self.t['isdark'], self.t['bg']
+        pos = spec.get('nav', 'bottom' if self.t['style'] in ('neon', 'consulting', 'earth') else 'top')
+        self.foot = pos == 'bottom' and bool(self.sections)   # thanh phần ở mép trên hay mép dưới
+        self.heading = spec.get('heading_style', {'consulting': 'plain', 'earth': 'chip'}.get(self.t['style'], 'bar'))
         self.region = None            # đang vẽ trong một ô của slide ghép (layout grid) thì là (x, y, w, h)
         self.kh = self.kv = 1.0       # tỉ lệ thu nhỏ nhãn và khoảng cách theo kích thước ô
         self.lo, self.cap = MIN_BODY, 99
@@ -391,7 +405,7 @@ class Deck:
             kw = {k: v for k, v in p.items() if k not in ('txt', 'size')}
             self.text(0, 0, iw, 9, p['txt'], fixed=p['size'], tf=tf, align=align, room=min(.5, left / max(h, .01)) * .7, **kw)
             if p is not parts[-1]: tf.paragraphs[-1].space_after = Pt(gap * 72)
-        if self.region and h > .9 and need < .33 * h: self.hint(f'ô còn trống nhiều: "{plain(as_text(parts[-1]["txt"]))[:40]}"')
+        if self.region and h > .9 and need < .25 * h: self.hint(f'ô còn trống nhiều: "{plain(as_text(parts[-1]["txt"]))[:40]}"')
         return sp
 
     def line(self, x1, y1, x2, y2, color=None, lw=1.25, arrow=False, dots=False):
@@ -399,6 +413,8 @@ class Deck:
         c.line.color.rgb = RGBColor(*rgb(color or self.em))
         c.line.width = Pt(lw)
         ln = c.line._get_or_add_ln()
+        st = c._element.find(qn('p:style'))   # bỏ bóng đổ mặc định
+        if st is not None: c._element.remove(st)
         if dots: etree.SubElement(ln, qn('a:headEnd')).set('type', 'oval')
         if arrow or dots: etree.SubElement(ln, qn('a:tailEnd')).set('type', 'triangle' if arrow else 'oval')
         return c
@@ -447,14 +463,14 @@ class Deck:
     def nav(self, cur):
         t, n = self.t, len(self.sections)
         if not n or self.spec.get('nav') is False: return 0
-        w, nh = W / n, .42
-        off, on_ = {'tabs': (t['tint2'], t['deep']), 'editorial': (t['tint2'], t['primary']), 'header': (t['tint2'], t['deep']),
-                    'neon': ('1D1D22', t['primary']), 'brand': (mix(t['bg'], '000000', .35), t['primary'])}[t['style']]
-        edge = t['bg'] if t['isdark'] else t['deep']
-        fs = self.same([s.upper() for s in self.sections], w - .12, .25, 12, 8, True)
+        w, nh, st = W / n, .42 if not self.foot else .34, t['style']
+        y = 0 if not self.foot else H - nh
+        off, on_ = {'neon': ('1D1D22', t['primary']), 'brand': (mix(t['bg'], '000000', .35), t['primary']), 'editorial': (t['tint2'], t['primary']), 'earth': (t['tint2'], t['primary'])}.get(st, (t['tint2'], t['deep']))
+        edge = t['bg'] if t['isdark'] else t['deep'] if st != 'earth' else t['bg']
+        fs = self.same([s.upper() for s in self.sections], w - .12, .25, 12 if not self.foot else 10.5, 8, True)
         for i, sec in enumerate(self.sections):
-            self.card(i * w, 0, w, nh, sec.upper(), on_ if sec == cur else off, edge, radius=0, fixed=fs, bold=True, align='c', anchor='m', pad=.06, lw=.75)
-        return nh
+            self.card(i * w, y, w, nh, sec.upper(), on_ if sec == cur else off, edge, radius=0, fixed=fs, bold=True, align='c', anchor='m', pad=.06, lw=.75)
+        return nh if not self.foot else 0
 
     def frame(self, d, dark=False):
         """Vẽ khung chung, trả về vùng nội dung (x, y, w, h)."""
@@ -469,7 +485,19 @@ class Deck:
         else: self.bg(t['bg'])
         top = self.nav(d.get('section'))
         title, kick = d.get('title', ''), d.get('kicker', '')
-        if st == 'header':
+        if st in ('consulting', 'earth'):   # câu kết luận dài, căn trái, tối đa hai dòng
+            y = .2
+            if kick:
+                self.text(M, y, W - 2 * M, .26, kick.upper(), 11, 9, bold=True, color=self.readable(t['accent'], self.bgc))
+                y += .28
+            if st == 'earth': self.box(W - .95, -.85, 1.75, 1.75, mix(self.bgc, t['primary'], .16), shape=MSO_SHAPE.OVAL, name='decor')
+            self.text(M, y, W - 2 * M - (.9 if st == 'earth' else 0), .72, title, 21, 15, bold=True, font=t['head'], anchor='m', accent=self.readable(t['accent'], self.bgc) if st == 'earth' else self.em,
+                      color=None if self.dark else t['deep'], name='Title')
+            y += .84
+            if st == 'consulting':
+                self.line(M, y, W - M, y, self.em, 2)
+                y += .14
+        elif st == 'header':
             self.box(0, top, W, .66, grad=(t['deep'], t['primary']), radius=0)
             self.text(M, top + .04, W - 2 * M, .58, title, 20, 14, bold=True, font=t['head'], color='FFFFFF', anchor='m', name='Title')
             y = top + .8
@@ -506,9 +534,10 @@ class Deck:
                 y += .28
             self.text(M, y, W - 2 * M, .56, title, 20, 14, bold=True, font=t['head'], align='c', anchor='m', accent=self.em, name='Title')
             y += .66
-        bottom = 7.1
-        if d.get('source'): self.text(M, 7.17, W - 2 * M - .8, .22, 'Nguồn: ' + d['source'], 9, 8, color=self.muted)
-        if self.spec.get('page_numbers', True): self.text(W - M - .5, 7.16, .5, .24, str(self.no), 10, 9, bold=True, color=self.muted, align='r')
+        lift = .36 if self.foot else 0
+        bottom = 7.1 - lift
+        if d.get('source'): self.text(M, 7.17 - lift, W - 2 * M - .8, .22, 'Nguồn: ' + d['source'], 9, 8, color=self.muted)
+        if self.spec.get('page_numbers', True): self.text(W - M - .5, 7.16 - lift, .5, .24, str(self.no), 10, 9, bold=True, color=self.muted, align='r')
         if d.get('takeaway'):
             f = t['primary'] if self.dark else t['deep']
             self.card(M, bottom - .6, W - 2 * M, .58, d['takeaway'], f, size=16, lo=12, bold=True, align='c', anchor='m', accent=self.hot(f))
@@ -592,6 +621,7 @@ class Deck:
         if kind != 'line' and min(v for s in c['series'] for v in s['values']) >= 0: va.minimum_scale = 0
         ca.format.line.color.rgb = RGBColor(*rgb(mix(self.bgc, self.ink, .35)))
         if kind == 'bar': ca.reverse_order = True
+        if min(v for s in c['series'] for v in s['values']) < 0: ca.tick_label_position = XL_TICK_LABEL_POSITION.LOW
         if kind != 'line': plot.gap_width = 55
         dl.position = {'line': XL_LABEL_POSITION.ABOVE, 'stacked': XL_LABEL_POSITION.CENTER}.get(kind, XL_LABEL_POSITION.OUTSIDE_END)
         for i, s in enumerate(plot.series):
@@ -608,7 +638,19 @@ class Deck:
                 continue
             s.format.fill.solid()
             s.format.fill.fore_color.rgb = RGBColor(*rgb(col))
-            if not multi and c.get('highlight') is not None:   # chỉ tô màu cột cần nhìn, còn lại xám
+            if not multi and c.get('posneg'):   # dương xanh, âm đỏ
+                s.invert_if_negative = False
+                for k, v in enumerate(c['series'][0]['values']):
+                    f = s.points[k].format.fill
+                    f.solid()
+                    f.fore_color.rgb = RGBColor(*rgb('2E9E5B' if v >= 0 else 'D0453B'))
+                for pt in s._element.findall(qn('c:dPt')):   # không cho PowerPoint đổi cột âm thành trắng
+                    inv = pt.find(qn('c:invertIfNegative'))
+                    if inv is None:
+                        inv = etree.Element(qn('c:invertIfNegative'))
+                        pt.insert(1, inv)
+                    inv.set('val', '0')
+            elif not multi and c.get('highlight') is not None:   # chỉ tô màu cột cần nhìn, còn lại xám
                 hl = c['highlight'] if isinstance(c['highlight'], list) else [c['highlight']]
                 for k in range(len(c['categories'])):
                     f = s.points[k].format.fill
@@ -619,7 +661,7 @@ class Deck:
         t, n = self.t, len(head)
         widths = widths or [1] * n
         ws = [w * k / sum(widths) for k in widths]
-        rows = [[c['text'] if isinstance(c, dict) and 'fill' not in c else c for c in r] for r in rows]
+        rows = [[c['text'] if isinstance(c, dict) and not {'fill', 'font'} & set(c) else c for c in r] for r in rows]
         allr = [head] + rows
         mg = .1 if not self.region else .06
         cell_txt = lambda c: as_text(c['text'] if isinstance(c, dict) else c)
@@ -637,7 +679,7 @@ class Deck:
         spare, body = h - sum(hs), hs[1:]
         if spare > 0 and body:
             head_h = min(hs[0] + .12, .5 if self.region else .62)
-            even = min((h - head_h) / len(body), .95)
+            even = min((h - head_h) / len(body), 1.25)
             if even >= max(body): hs = [head_h] + [even] * len(body)
             else: hs = [k + spare / len(hs) for k in hs]
         tb = self.s.shapes.add_table(len(allr), n, Inches(x), Inches(y), Inches(w), Inches(sum(hs))).table
@@ -647,7 +689,8 @@ class Deck:
         for i, r in enumerate(allr):
             tb.rows[i].height = Inches(hs[i])
             for j, c in enumerate(r):
-                cell, special = tb.cell(i, j), isinstance(c, dict)
+                cell, special = tb.cell(i, j), isinstance(c, dict) and 'fill' in c
+                own = c if isinstance(c, dict) else {}
                 if special: f = c['fill']
                 elif i == 0: f = t['primary'] if self.dark else t['deep']
                 elif hl is not None and j == hl: f = self.lift
@@ -664,7 +707,7 @@ class Deck:
                 cell.margin_left = cell.margin_right = Inches(mg)
                 cell.margin_top = cell.margin_bottom = Inches(mg / 2)
                 al = 'c' if i == 0 or j == 0 or special else (align[j] if align else 'l' if len(cell_txt(c)) > 42 else 'c')
-                self.text(0, 0, ws[j] - 2 * mg, 9, cell_txt(c), fixed=sz, bold=i == 0 or j == 0 or special, color=self.on(f), align=al, tf=cell.text_frame, accent=readable(t['primary'], f), sp=1.0)
+                self.text(0, 0, ws[j] - 2 * mg, 9, cell_txt(c), fixed=own.get('size', sz), font=own.get('font'), bold=(i == 0 or j == 0 or special) and 'font' not in own, color=self.on(f) if 'font' not in own else readable(t['primary'], f), align=al, tf=cell.text_frame, accent=readable(t['primary'], f), sp=1.0)
                 pr = cell._tc.get_or_add_tcPr()
                 for k, tag in enumerate(('a:lnL', 'a:lnR', 'a:lnT', 'a:lnB')):
                     e = etree.Element(qn(tag))
@@ -679,14 +722,14 @@ class Deck:
         self.dark = t['isdark'] or st == 'editorial'
         if st == 'editorial': self.bg(grad=(mix(t['deep'], '000000', .5), mix(t['deep'], t['primary'], .35)))
         else: self.bg(t['bg'])
-        if st in ('tabs', 'header'):
+        if st in ('tabs', 'header', 'consulting', 'earth'):
             self.box(8.6, 0, W - 8.6, H, grad=(t['tint2'], t['tint']), radius=0, name='decor')
             self.box(0, 7.0, W, .5, grad=(t['deep'], t['primary']), radius=0, name='decor')
         elif st == 'brand': self.box(0, 6.9, W, .6, t['primary'], radius=0, name='decor')
         elif st == 'neon':
             for i, c in enumerate(t['pool'][:4]): self.box(0, 1.875 * i, .28, 1.875, c, radius=0, name='decor')
         has = 'image' in d or 'image_label' in d
-        w = 7.1 if has else W - 1.9 if st not in ('tabs', 'header') else 7.2
+        w = 7.1 if has else W - 1.9 if st not in ('tabs', 'header', 'consulting', 'earth') else 7.2
         for i, lg in enumerate(d.get('logos', [])): self.picture(.95 + i * .95, .6, .78, .78, lg, 'logo')
         if d.get('kicker'): self.text(.95, 1.6, w, .4, d['kicker'].upper(), 15, 11, bold=True, color=self.em)
         ttl = ''.join(p if p.startswith('==') else p.upper() for p in MARK.split(d['title'])) if st == 'neon' else d['title']
@@ -725,7 +768,7 @@ class Deck:
         sz = self.same([r['text'] for r in rows], w - lw - 2 * pd - .04, rh - .14, 15)
         ls = self.same([r['label'] for r in rows], lw - .5 * self.kh, min(.45, rh), 20, 12, True)
         for i, r in enumerate(rows):
-            yy, hot, lab = y + i * (rh + g), r.get('hot', i % 2 == 1), r['label']
+            yy, hot, lab = y + i * (rh + g), r.get('hot', i % 2 == 1 and not any('hot' in q for q in rows)), r['label']
             if t['style'] == 'neon':
                 c = t['pool'][i % len(t['pool'])]
                 self.card(x, yy, lw - .15, rh, lab.upper(), c, font=t['head'], fixed=ls + 2, align='c', anchor='m')
@@ -1071,7 +1114,15 @@ class Deck:
         if kind in ('text', 'quote'): self.box(x, y, w, h, f, radius=0 if b.get('heading') else None)
         if b.get('heading'):
             bar = t['primary'] if not hot else mix(f, 'FFFFFF' if lum(f) < .4 else '000000', .18)
-            self.card(x, y, w, .29, b['heading'], bar, size=11.5, lo=9, bold=True, align='c', anchor='m', pad=.1, radius=0)
+            hs = b.get('heading_style', self.heading)
+            if hs == 'bar' or kind in ('text', 'quote') and hs != 'plain': self.card(x, y, w, .29, b['heading'], bar, size=11.5, lo=9, bold=True, align='c', anchor='m', pad=.1, radius=0)
+            elif hs == 'chip':
+                tw = min(w, .34 + sum(cw(q, True) for q in plain(b['heading'])) * 11 / 72)
+                self.line(x, y + .145, x + w, y + .145, mix(self.bgc, self.em, .45), 1.25)
+                self.card(x, y, tw, .29, b['heading'], bar, size=11, lo=9, bold=True, align='c', anchor='m', pad=.06, radius=.14)
+            else:   # plain: chữ đậm căn trái, gạch chân hết bề ngang khối
+                self.text(x, y, w, .26, b['heading'], 11.5, 9, bold=True, color=self.em if kind not in ('text', 'quote') else readable(bar, f), pad=0 if kind not in ('text', 'quote') else .12, anchor='m')
+                self.line(x, y + .28, x + w, y + .28, mix(self.bgc, self.em, .7), 1.5)
             gp = .29 if kind in ('text', 'quote', 'table', 'risk') else .36   # bảng và khối chữ nối liền với nhãn
             y, h = y + gp, h - gp
         if kind == 'image': self.picture(x, y, w, h, b.get('image'), b.get('image_label', 'ảnh minh họa'), b.get('frame'))
@@ -1085,6 +1136,12 @@ class Deck:
 
     # ------------------------------------------------------------
     def build(self, out):
+        lim = self.spec.get('limit')
+        if lim:
+            before = len(self.spec['slides'])
+            self.spec['slides'], said = compact(self.spec['slides'], int(lim))
+            print(f'Giới hạn {lim} slide: {before} → {len(self.spec["slides"])} slide')
+            for k in said: print('  CẦN XEM |', k)
         for d in self.spec['slides']:
             self.no += 1
             fn = getattr(self, 'l_' + d.get('layout', ''), None)
@@ -1112,10 +1169,11 @@ if __name__ == '__main__':
     ap.add_argument('out')
     ap.add_argument('--style', choices=list(STYLES), help='thử kiểu khác mà không sửa JSON')
     ap.add_argument('--brand', help='thử màu chủ đạo khác, ví dụ 0066CC')
+    ap.add_argument('--limit', type=int, help='số slide tối đa: tự gộp các slide cùng section thành slide ghép')
     ap.add_argument('--slides', help='chỉ dựng vài slide để xem trước, ví dụ 1,4,7')
     a = ap.parse_args()
     with open(a.spec, encoding='utf-8') as fh: spec = json.load(fh)
-    for k in ('style', 'brand'):
+    for k in ('style', 'brand', 'limit'):
         if getattr(a, k): spec[k] = getattr(a, k)
     if a.slides:
         spec['sections'] = spec.get('sections') or list(dict.fromkeys(x['section'] for x in spec['slides'] if x.get('section')))
